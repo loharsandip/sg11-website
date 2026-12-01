@@ -332,6 +332,22 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .tl .imp span{display:block;margin-top:6px;color:var(--mute);font-size:.8rem;max-width:20ch;line-height:1.35}
 .creds{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);max-width:70ch;font-size:.95rem}
 .tl .hl{margin-top:12px;max-width:64ch}
+
+/* ===== Journey section accordion ===== */
+.jr-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer}
+.jr-h:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:12px}
+.jr-h small{display:block;margin-top:12px;color:var(--mute);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.jr-i{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .3s,border-color .3s,color .3s}
+.jr-i svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.jr-h:hover .jr-i{border-color:var(--accent);background:rgba(183,148,255,.12)}
+.jr-h[aria-expanded=true] .jr-i{background:var(--accent);border-color:var(--accent);color:#0b0b12}
+.jr-h[aria-expanded=true] .jr-i svg{transform:rotate(45deg)}
+.jr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.jr-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .4s}
+.jr-body.open{grid-template-rows:1fr}
+.jr-body.open .jr-in{opacity:1;transition-delay:.12s}
+.jr-body .tl{margin-top:clamp(36px,5vw,56px)}
+@media (prefers-reduced-motion:reduce){.jr-body,.jr-in,.jr-i svg{transition:none}}
 .tl .hl p{position:relative;padding-left:18px;margin-top:8px}
 .tl .hl p::before{content:"–";position:absolute;left:0;color:var(--accent)}
 a.proj-head{display:grid}
@@ -928,8 +944,9 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     </div>
 
     <div class="sec journey">
-      <div class="sec-head rv"><h3 class="lg">The <em>journey</em></h3></div>
-      <ul class="tl rv">
+      <button class="jr-h rv" type="button" id="jr-btn" aria-expanded="false" aria-controls="jr-body"><span><h3 class="lg">The <em>journey</em></h3><small>Six roles · 2017 to today</small></span><i class="jr-i" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></i></button>
+      <div class="jr-body" id="jr-body"><div class="jr-in">
+      <ul class="tl">
         <li><span class="when">Jul 2026 – Present</span><div><h4>Blitzy</h4><p class="role">Senior Product Designer <span>Pune · Hybrid</span></p><p class="niche">Autonomous software development for enterprise engineering teams.</p><p class="brief">Designing the product experience for an AI platform that plans, builds and validates software across large enterprise codebases.</p></div></li>
         <li><span class="when">Mar 2025 – Jun 2026</span><div><h4>Partex.AI</h4><p class="role">Principal UX Designer</p><p class="niche">Domain-specific AI for life sciences and drug discovery.</p><p class="brief">Led a cross-functional UX team through research, journey mapping, information architecture, wireframes and usability testing to replace manual Excel workflows on an enterprise compliance platform for EY Group with an automated tool. Set UX strategy for an oncology product that gives physicians real-time research insight for treatment planning, designed Ontosight Sarathi, a voice-first hospital app, end to end, mentored junior designers through design sprints, reviews and design systems, and advocated user-centred decisions with leadership and engineering to improve delivery velocity and adoption.</p><div class="imp"><div><b>45+</b><span>stakeholders interviewed on the ground for Sarathi</span></div><div><b>3</b><span>role-based workflows designed for Sarathi</span></div><div><b>2</b><span>languages, English and Marathi</span></div></div></div></li>
         <li><span class="when">Dec 2021 – Mar 2025</span><div><h4>Calibo</h4><p class="role">Product Designer</p><p class="niche">Enterprise data and AI delivery through governed self-service orchestration.</p><p class="brief">Managed a small UX team to design and scale Calibo Accelerate, a platform for product roadmapping and business portfolio management. Led UX strategy for Lazsa, a pro-code solution, working with product managers and engineering leads on workflows and usability, and coached designers in prototyping, interaction design and usability testing.</p><div class="imp"><div><b>30%</b><span>improvement in developer productivity</span></div><div><b>25%</b><span>faster time-to-market</span></div></div></div></li>
@@ -937,6 +954,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
         <li><span class="when">Nov 2018 – Dec 2019</span><div><h4>Talkd Inc.</h4><p class="role">UX Analyst</p><p class="niche">Digital and creative agency for technology companies.</p><p class="brief">Ran end-to-end UX across aviation, transport management, eCommerce and banking, including a pet-friendly travel platform with Singapore Airlines that covered the workflows of ground staff, travellers and operators.</p><div class="imp"><div><b>80+</b><span>wireframes and prototypes</span></div><div><b>5+</b><span>UX audits</span></div><div><b>100+</b><span>hours of user research</span></div><div><b>20%</b><span>improvement in satisfaction scores</span></div></div></div></li>
         <li><span class="when">Jun 2017 – Nov 2018</span><div><h4>Chittlesoft Solutions</h4><p class="role">UX Designer</p><p class="niche">Design and software services company, Pune.</p><p class="brief">Drove the design process end to end, from user research, journey mapping and information architecture to wireframes and usability testing.</p></div></li>
       </ul>
+      </div></div>
     </div>
 
   </div>
@@ -1917,6 +1935,12 @@ AT.D.sku=[
   setTheme(root.getAttribute('data-theme')==='light'?'light':'dark',false);
   tb.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light',true)});
 })();
+</script>
+
+<script>
+(function(){var b=document.getElementById('jr-btn'),c=document.getElementById('jr-body');if(!b||!c)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);c.toggleAttribute('inert',!o)});
+c.setAttribute('inert','')})();
 </script>
 </body>
 </html>
