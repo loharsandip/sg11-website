@@ -365,18 +365,25 @@ a.proj-head{display:grid}
  radial-gradient(60% 70% at 50% 30%,rgba(183,148,255,.34),transparent 70%),
  radial-gradient(40% 50% at 12% 90%,rgba(90,70,200,.35),transparent 70%),
  radial-gradient(40% 50% at 90% 85%,rgba(255,176,74,.16),transparent 70%),rgba(127,120,170,.07)}
-.sr-stage .dev{position:absolute;bottom:-12%;width:clamp(130px,19vw,250px);transition:transform .25s ease-out;will-change:transform}
-.sr-stage .d1{left:50%;margin-left:calc(clamp(130px,19vw,250px)*-1.45);transform:rotate(-7deg);bottom:-16%}
-.sr-stage .d2{left:50%;margin-left:calc(clamp(150px,22vw,285px)*-.5);width:clamp(150px,22vw,285px);z-index:2;bottom:-9%}
-.sr-stage .d3{left:50%;margin-left:calc(clamp(130px,19vw,250px)*.45);transform:rotate(7deg);bottom:-16%}
-.sr-stage .d1,.sr-stage .d3{animation:srfloat 7s ease-in-out infinite}
-.sr-stage .d3{animation-delay:-3.5s}
-.sr-stage .d2{animation:srfloat2 8s ease-in-out infinite}
+.sr-stage{--w1:clamp(130px,19vw,250px);--w2:clamp(150px,22vw,285px)}
+.mk-scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%}
+.mk{position:absolute;left:50%;bottom:var(--b,-12%);width:var(--w);margin-left:var(--ml);aspect-ratio:430/932;transform-style:preserve-3d;--T:calc(var(--w)*.1)}
+.mk.d1{--w:var(--w1);--ml:calc(var(--w1)*-1.4);--b:-14%;--ry0:30deg;--rx0:7deg;--z:-70px;--k:14deg;animation:srfloat 7s ease-in-out infinite}
+.mk.d2{--w:var(--w2);--ml:calc(var(--w2)*-.5);--b:-8%;--ry0:-9deg;--rx0:6deg;--z:20px;--k:18deg;z-index:2;animation:srfloat2 8s ease-in-out infinite}
+.mk.d3{--w:var(--w1);--ml:calc(var(--w1)*.4);--b:-14%;--ry0:-30deg;--rx0:7deg;--z:-70px;--k:14deg;animation:srfloat 7s ease-in-out -3.5s infinite}
+.mk3{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(var(--z,0px)) rotateX(calc(var(--rx0) + var(--my,0)*-9deg)) rotateY(calc(var(--ry0) + var(--mx,0)*var(--k,16deg)));transition:transform .45s cubic-bezier(.2,.7,.2,1);animation:mksway 9s ease-in-out infinite}
+.mk.d1 .mk3{animation-delay:-2s}.mk.d3 .mk3{animation-delay:-5s}
+@keyframes mksway{0%,100%{rotate:0 1 0 -3.5deg}50%{rotate:0 1 0 3.5deg}}
+.mk-l{position:absolute;inset:0;border-radius:13.5%/6.2%;background:hsl(240 7% calc(15% + var(--l)*1%));transform:translateZ(calc(var(--T)*(var(--i)/11 - .5)))}
+.mk-f{position:absolute;inset:0;border-radius:13.5%/6.2%;background:#050509;padding:.6%;transform:translateZ(calc(var(--T)*.5 + .6px));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 .5px rgba(255,255,255,.16);overflow:hidden}
+.mk-f img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12.9%/5.95%;background:#f4f3fb}
+.mk-gl{position:absolute;inset:.6%;border-radius:12.9%/5.95%;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.07) 26%,rgba(255,255,255,0) 44%);background-size:240% 100%;background-position:calc(10% + var(--mx,0)*-70%) 0}
+.mk-l:first-child{box-shadow:0 46px 70px -24px rgba(6,4,22,.65)}
 @keyframes srfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @keyframes srfloat2{0%,100%{translate:0 0}50%{translate:0 -16px}}
 .sr-stage .tag{position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);z-index:3;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.dev{position:relative;aspect-ratio:430/932;border-radius:12% / 5.5%;background:#0c0c12;padding:1.1%;box-shadow:0 36px 60px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.05)}
-.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11.2% / 5.1%;background:#f4f3fb}
+.dev{position:relative;aspect-ratio:430/932;border-radius:13.5% / 6.2%;background:#050509;padding:.6%;box-shadow:0 30px 52px -30px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.12)}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12.9% / 5.95%;background:#f4f3fb}
 .sr-sec{margin-top:clamp(80px,11vw,150px)}
 .sr-k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center}
 .sr-k b{color:var(--accent);font-weight:500}
@@ -488,10 +495,10 @@ a.proj-head{display:grid}
  .sr-curve{display:none}.sr-stages{grid-template-columns:1fr 1fr!important}.sr-stage{height:420px}
  .sr-imp{grid-template-columns:1fr 1fr}.sr-own{grid-template-columns:1fr}
   .sr-duo{grid-template-columns:1fr 1fr;gap:16px}.sr-duo .tx{grid-column:1/-1}
- .sr-stage .d1{margin-left:calc(clamp(130px,19vw,250px)*-1.2)}.sr-stage .d3{margin-left:calc(clamp(130px,19vw,250px)*.2)}
+ .sr-stage{--w1:clamp(110px,30vw,190px);--w2:clamp(130px,37vw,230px)}.mk.d1{--ml:calc(var(--w1)*-1.2)}.mk.d3{--ml:calc(var(--w1)*.2)}
  .sr-tabs{display:flex;overflow-x:auto}
 }
-@media (prefers-reduced-motion:reduce){.sr-stage .dev{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mk,.mk3{animation:none!important}}
 /* ===== OneScore case study ===== */
 .os-stage{background:
  radial-gradient(60% 70% at 50% 28%,rgba(92,108,255,.42),transparent 70%),
@@ -1081,7 +1088,8 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     $('#case-root').innerHTML=h;
   }
   /* ===== Sarathi case study (rich page) ===== */
-  var SR={
+  function ph3(cls,src,alt){var L='';for(var i=0;i<12;i++){L+='<i class="mk-l" style="--i:'+i+';--l:'+(12*Math.sin(Math.PI*i/11)).toFixed(1)+'"></i>'}return '<div class="mk '+cls+'"><div class="mk3">'+L+'<div class="mk-f"><img src="'+src+'" alt="'+alt+'" decoding="async"><i class="mk-gl"></i></div></div></div>'}
+    var SR={
     A:function(p){return (pathMode?'/':'')+'assets/sarathi/'+p},
     dev:function(f,alt,cls){return '<div class="dev '+(cls||'')+'"><img src="'+SR.A(f)+'" alt="'+alt+'" loading="lazy" decoding="async" width="430" height="932"></div>'},
     obs:null,
@@ -1115,7 +1123,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Health · Voice-first</span>';
       h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">Sarathi</h1>';
       h+='<p class="lede" style="margin-top:24px;max-width:58ch">A voice-first hospital app that gives patients, doctors and admin staff one shared record, in English and Marathi. I took it from the first hospital visit to deployment.</p></div>';
-      h+='<div class="sr-stage" id="sr-stage"><span class="tag">Patient · Doctor · Admin</span><div class="d1 dev"><img src="'+A('signin.webp')+'" alt="Sarathi onboarding with mobile number or Aadhaar" decoding="async"></div><div class="d3 dev"><img src="'+A('profile.webp')+'" alt="Sarathi patient profile screen" decoding="async"></div><div class="d2 dev"><img src="'+A('book-voice.webp')+'" alt="Sarathi book by voice screen" decoding="async"></div></div>';
+      h+='<div class="sr-stage" id="sr-stage"><span class="tag">Patient · Doctor · Admin</span><div class="mk-scene">'+ph3('d1',A('signin.webp'),'Sarathi onboarding with mobile number or Aadhaar')+ph3('d3',A('profile.webp'),'Sarathi patient profile screen')+ph3('d2',A('book-voice.webp'),'Sarathi book by voice screen')+'</div></div>';
       h+='<div class="cmeta"><div><small>Role</small><span>Product designer, end to end</span></div><div><small>Scope</small><span>Research to deployment</span></div><div><small>Setting</small><span>District hospital, Pune</span></div><div><small>Languages</small><span>English · Marathi</span></div></div>';
 
       /* 01 problem */
@@ -1185,7 +1193,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
         setTimeout(function(){rvs.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},900);
       }
       var st=$('#sr-stage');
-      if(st&&fine&&!reduce){st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.querySelectorAll('.dev').forEach(function(d,i){d.style.transform='translate('+(x*(i==1?-26:18))+'px,'+(y*-12)+'px) rotate('+(i==0?-7:i==2?7:0)+'deg)'})});st.addEventListener('mouseleave',function(){st.querySelectorAll('.dev').forEach(function(d,i){d.style.transform='rotate('+(i==0?-7:i==2?7:0)+'deg)'})})}
+      if(st&&fine&&!reduce){st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();st.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});st.addEventListener('mouseleave',function(){st.style.setProperty('--mx',0);st.style.setProperty('--my',0)})}
     },
     countOne:function(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1300),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(f)})(t0)},
     count:function(root,now){$$('#case-root .sr-num').forEach(function(el){el.textContent=el.dataset.to+(el.dataset.suf||'')})}
@@ -1232,7 +1240,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Fintech · Concept redesign</span>';
       h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">OneScore</h1>';
       h+='<p class="lede" style="margin-top:24px;max-width:58ch">A free credit score app with a quiet business problem. I redesigned its home screen so one glance answers “where do I stand?”, and the rest of the app earns the right to answer “what do I do next?”</p></div>';
-      h+='<div class="sr-stage os-stage" id="sr-stage"><span class="tag">Home · Score detail · Offers</span><div class="d1 dev">'+im('offers.webp','OneScore Offers screen with a OneCard offer')+'</div><div class="d3 dev">'+im('score.webp','OneScore Experian score detail screen')+'</div><div class="d2 dev">'+im('home.webp','OneScore Home screen with Experian and CIBIL gauges')+'</div></div>';
+      h+='<div class="sr-stage os-stage" id="sr-stage"><span class="tag">Home · Score detail · Offers</span><div class="mk-scene">'+ph3('d1',A('offers.webp'),'OneScore Offers screen with a OneCard offer')+ph3('d3',A('score.webp'),'OneScore Experian score detail screen')+ph3('d2',A('home.webp'),'OneScore Home screen with Experian and CIBIL gauges')+'</div></div>';
       h+='<div class="cmeta"><div><small>Role</small><span>Product designer, end to end</span></div><div><small>Scope</small><span>Audit, IA, wireframes, UI</span></div><div><small>Focus</small><span>Home screen, navigation, hierarchy</span></div><div><small>Tools</small><span>Adobe XD · 2021</span></div></div>';
 
       /* 01 brief */
