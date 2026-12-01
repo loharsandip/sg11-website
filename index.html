@@ -275,16 +275,19 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .stat span{font-size:.85rem;color:var(--mute)}
 .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,36px);margin-top:8px}
 .ptile{display:block;-webkit-tap-highlight-color:transparent}
-.pt-img{position:relative;display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(70% 80% at 50% 25%,rgba(183,148,255,.34),transparent 72%),radial-gradient(45% 55% at 12% 95%,rgba(90,70,200,.32),transparent 70%),rgba(127,120,170,.08);transition:transform .7s var(--ease),border-color .4s,box-shadow .5s}
-.pt-dev{position:absolute;bottom:-14%;width:34%;aspect-ratio:430/932;border-radius:13%/6%;background:#0d0d14;padding:2.2%;box-shadow:0 30px 50px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16) inset;transition:transform .8s var(--ease)}
-.pt-dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11%/5.1%}
-.pt-d1{left:19%;transform:rotate(-5deg)}.pt-d2{right:19%;bottom:-24%;transform:rotate(5deg)}
-.ptile:hover .pt-img{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(183,148,255,.45)}
-.ptile:hover .pt-d1{transform:translateY(-14px) rotate(-7deg)}.ptile:hover .pt-d2{transform:translateY(-22px) rotate(7deg)}
+.pt-img{position:relative;display:block;aspect-ratio:4/3.1;border-radius:26px;overflow:hidden;background:radial-gradient(70% 75% at 22% 12%,hsl(var(--h) 85% 62%/.42),transparent 70%),radial-gradient(65% 70% at 88% 100%,hsl(calc(var(--h) + 45) 85% 58%/.34),transparent 70%),linear-gradient(180deg,rgba(127,120,170,.10),rgba(127,120,170,.04));box-shadow:inset 0 0 0 1px var(--line);transition:transform .7s var(--ease),box-shadow .5s}
+.pt-dev{position:absolute;width:33%;aspect-ratio:430/932;border-radius:7% / 3.2%;overflow:hidden;background:#f4f3fb;box-shadow:0 34px 56px -22px rgba(8,8,20,.6),0 10px 24px -10px rgba(8,8,20,.35);transition:transform .9s var(--ease)}
+.pt-dev img{display:block;width:100%;height:100%;object-fit:cover}
+.pt-d1{left:15%;top:17%}.pt-d2{right:15%;top:31%}
+.pt-ar{position:absolute;top:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);opacity:0;transform:translate(-6px,6px) scale(.9);transition:opacity .4s,transform .5s var(--ease)}
+.pt-ar svg{width:16px;height:16px;transform:rotate(-45deg)}
+.ptile:hover .pt-img{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--accent),0 34px 64px -30px hsl(var(--h) 85% 60%/.55)}
+.ptile:hover .pt-d1{transform:translateY(-12px)}.ptile:hover .pt-d2{transform:translateY(-22px)}
+.ptile:hover .pt-ar{opacity:1;transform:none}
 .pt-t{display:block;margin-top:18px;font-family:var(--disp);font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.1;transition:color .3s}
 .ptile:hover .pt-t{color:var(--accent)}
 .pt-k{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-@media (max-width:560px){.pt-img{border-radius:16px}.pt-t{margin-top:12px}.pt-k{font-size:.68rem;letter-spacing:.1em}}
+@media (max-width:560px){.pt-img{border-radius:18px}.pt-ar{display:none}.pt-t{margin-top:12px}.pt-k{font-size:.68rem;letter-spacing:.1em}}
 .proj{border-top:1px solid var(--line)}
 .proj:last-child{border-bottom:1px solid var(--line)}
 .proj-head{width:100%;display:grid;grid-template-columns:60px 1fr auto 40px;gap:16px;align-items:center;text-align:left;padding:26px 0;transition:padding .5s var(--ease),color .3s}
@@ -372,8 +375,8 @@ a.proj-head{display:grid}
 @keyframes srfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @keyframes srfloat2{0%,100%{translate:0 0}50%{translate:0 -16px}}
 .sr-stage .tag{position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);z-index:3;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.dev{position:relative;aspect-ratio:430/932;border-radius:13% / 6%;background:#0d0d14;padding:2.4%;box-shadow:0 40px 70px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16) inset,0 0 0 1px rgba(0,0,0,.4)}
-.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11% / 5.1%;background:#f4f3fb}
+.dev{position:relative;aspect-ratio:430/932;border-radius:12% / 5.5%;background:#0c0c12;padding:1.1%;box-shadow:0 36px 60px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.05)}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11.2% / 5.1%;background:#f4f3fb}
 .sr-sec{margin-top:clamp(80px,11vw,150px)}
 .sr-k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center}
 .sr-k b{color:var(--accent);font-weight:500}
@@ -406,7 +409,7 @@ a.proj-head{display:grid}
 .sr-fig:hover img{transform:scale(1.05)}
 .sr-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-size:.78rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 .sr-mosaic .f1{grid-column:span 7;aspect-ratio:7/4.4}.sr-mosaic .f2{grid-column:span 5;aspect-ratio:5/4.4}
-.sr-mosaic .f3{grid-column:span 4;aspect-ratio:1/1}.sr-mosaic .f4{grid-column:span 4;aspect-ratio:1/1}.sr-mosaic .f5{grid-column:span 4;aspect-ratio:1/1}
+.sr-mosaic .f3{grid-column:span 6;aspect-ratio:6/4.4}.sr-mosaic .f4{grid-column:span 6;aspect-ratio:6/4.4}
 .sr-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .sr-pill{padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--mute)}
 .sr-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);margin-top:34px;background:rgba(127,120,170,.06)}
@@ -461,17 +464,11 @@ a.proj-head{display:grid}
 .sr-rail figure{flex:0 0 clamp(190px,22vw,260px);margin:0;scroll-snap-align:center}
 .sr-rail figcaption,.sr-duo figcaption{margin-top:16px;font-size:.86rem;color:var(--mute)}
 .sr-rail figcaption b,.sr-duo figcaption b{display:block;color:var(--ink);font-weight:500;font-size:.98rem;margin-bottom:2px}
-.sr-rail .dev,.sr-duo .dev,.sr-lang .dev{transition:transform .6s var(--ease)}
+.sr-rail .dev,.sr-duo .dev{transition:transform .6s var(--ease)}
 .sr-rail figure:hover .dev,.sr-duo figure:hover .dev{transform:translateY(-8px) rotate(-1.2deg)}
 .sr-duo{display:grid;grid-template-columns:repeat(2,minmax(0,250px)) 1fr;gap:clamp(24px,4vw,56px);margin-top:30px;align-items:center}
 .sr-duo .tx{max-width:34ch}.sr-duo .tx p{color:var(--mute);margin-top:14px}
 .sr-duo figure{margin:0}
-.sr-lang{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:34px;padding:clamp(22px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 80% at 20% 30%,rgba(183,148,255,.18),transparent 70%),rgba(127,120,170,.05)}
-.sr-lang .dev img{transition:opacity .35s}
-.sr-lang .dev img.sw{opacity:0}
-.sr-seg{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--line);margin-top:22px}
-.sr-seg button{font:inherit;font-size:.92rem;padding:10px 22px;border-radius:99px;border:0;background:none;color:var(--mute);cursor:pointer;transition:background .3s,color .3s}
-.sr-seg button[aria-pressed="true"]{background:var(--accent);color:#0b0c14}
 .sr-dec{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
 .sr-imp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
 .sr-imp .sr-card{text-align:left}
@@ -486,12 +483,11 @@ a.proj-head{display:grid}
  .sr-nums{grid-template-columns:repeat(2,1fr)}.sr-nums>div:nth-child(3){padding-left:0;border-left:0}.sr-nums>div:nth-child(n+3){border-top:1px solid var(--line)}
  .sr-grid,.sr-arch,.sr-dec{grid-template-columns:1fr}
  .sr-steps{grid-template-columns:1fr;gap:6px}.sr-step{padding:20px 0 18px 26px;border-top:0;border-left:1px solid var(--line)}.sr-step::before{top:24px;left:-5px}.sr-step::after{display:none}
- .sr-mosaic .f1,.sr-mosaic .f2{grid-column:span 12}.sr-mosaic .f3,.sr-mosaic .f4{grid-column:span 6}.sr-mosaic .f5{grid-column:span 12;aspect-ratio:2/1}
+ .sr-mosaic .f1,.sr-mosaic .f2{grid-column:span 12}.sr-mosaic .f3,.sr-mosaic .f4{grid-column:span 12}
  .sr-persona,.sr-gp{grid-template-columns:1fr}
  .sr-curve{display:none}.sr-stages{grid-template-columns:1fr 1fr!important}.sr-stage{height:420px}
  .sr-imp{grid-template-columns:1fr 1fr}.sr-own{grid-template-columns:1fr}
- .sr-lang{grid-template-columns:1fr;justify-items:center;text-align:center}.sr-lang .dev{width:min(240px,64vw)}
- .sr-duo{grid-template-columns:1fr 1fr;gap:16px}.sr-duo .tx{grid-column:1/-1}
+  .sr-duo{grid-template-columns:1fr 1fr;gap:16px}.sr-duo .tx{grid-column:1/-1}
  .sr-stage .d1{margin-left:calc(clamp(130px,19vw,250px)*-1.2)}.sr-stage .d3{margin-left:calc(clamp(130px,19vw,250px)*.2)}
  .sr-tabs{display:flex;overflow-x:auto}
 }
@@ -587,7 +583,7 @@ a.proj-head{display:grid}
 .os-paper img{display:block;width:100%;min-width:620px;height:auto;border-radius:10px;box-shadow:0 24px 50px -24px rgba(0,0,0,.55)}
 .os-view{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:36px;padding:clamp(22px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 80% at 20% 30%,rgba(92,108,255,.24),transparent 70%),rgba(127,120,170,.05)}
 .os-phone{width:100%}
-.os-scr{position:relative;width:100%;height:100%;border-radius:11% / 5.1%;overflow:hidden;background:#f4f3fb}
+.os-scr{position:relative;width:100%;height:100%;border-radius:11.2% / 5.1%;overflow:hidden;background:#f4f3fb}
 .os-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;border-radius:0}
 .os-scr img.on{opacity:1}
 .os-pl{display:grid;gap:8px;margin-top:22px}
@@ -957,7 +953,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
  {
   "slug": "sarathi",
   "title": "Sarathi",
-  "kind": "Health · Voice-first · Partex.AI",
+  "kind": "Health · Voice-first",
   "custom": "sarathi",
   "hue": 205,
   "summary": "A voice-first hospital app that gives patients, doctors and admin staff one shared record, in English and Marathi. Designed end to end, from the first hospital visit to deployment.",
@@ -1001,8 +997,8 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
    }
   ],
   "thumb": [
-   "home.webp",
-   "book-voice.webp"
+   "book-voice.webp",
+   "profile.webp"
   ],
   "dir": "sarathi"
  },
@@ -1066,7 +1062,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     el.className='ptiles';
     el.innerHTML=projects.map(function(pr,i){
       var th=(pr.thumb||[]).map(function(f,k){return '<span class="pt-dev pt-d'+(k+1)+'"><img src="'+(pathMode?'/':'')+'assets/'+esc(pr.dir||'sarathi')+'/'+esc(f)+'" alt="" loading="lazy" decoding="async"></span>'}).join('');
-      return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img" style="--h:'+esc(pr.hue)+'">'+th+'</span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(pr.kind)+'</span></a>';
+      return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img" style="--h:'+esc(pr.hue)+'">'+th+'<span class="pt-ar">'+ARW+'</span></span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(pr.kind)+'</span></a>';
     }).join('');
   }
   function renderCase(slug){
@@ -1116,10 +1112,10 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     html:function(pr){
       var A=SR.A,D=SR.dev,h='';
       h+='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
-      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Partex.AI · Ontosight® Sarathi</span>';
+      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Health · Voice-first</span>';
       h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">Sarathi</h1>';
       h+='<p class="lede" style="margin-top:24px;max-width:58ch">A voice-first hospital app that gives patients, doctors and admin staff one shared record, in English and Marathi. I took it from the first hospital visit to deployment.</p></div>';
-      h+='<div class="sr-stage" id="sr-stage"><span class="tag">Patient · Doctor · Admin</span><div class="d1 dev"><img src="'+A('master-mr.webp')+'" alt="Sarathi workflow picker in Marathi" decoding="async"></div><div class="d3 dev"><img src="'+A('signin.webp')+'" alt="Sarathi onboarding with mobile number or Aadhaar" decoding="async"></div><div class="d2 dev"><img src="'+A('home.webp')+'" alt="Sarathi patient home screen" decoding="async"></div></div>';
+      h+='<div class="sr-stage" id="sr-stage"><span class="tag">Patient · Doctor · Admin</span><div class="d1 dev"><img src="'+A('signin.webp')+'" alt="Sarathi onboarding with mobile number or Aadhaar" decoding="async"></div><div class="d3 dev"><img src="'+A('profile.webp')+'" alt="Sarathi patient profile screen" decoding="async"></div><div class="d2 dev"><img src="'+A('book-voice.webp')+'" alt="Sarathi book by voice screen" decoding="async"></div></div>';
       h+='<div class="cmeta"><div><small>Role</small><span>Product designer, end to end</span></div><div><small>Scope</small><span>Research to deployment</span></div><div><small>Setting</small><span>District hospital, Pune</span></div><div><small>Languages</small><span>English · Marathi</span></div></div>';
 
       /* 01 problem */
@@ -1131,15 +1127,15 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
 
       /* 02 process */
       h+='<section class="sr-sec"><div class="sr-k rv"><b>02</b>The process</div><h2 class="sr-h rv">Five stages, <em>one thread</em></h2>';
-      var st=[['Discover','On-ground hospital visit, contextual observation at peak hours, and interviews with patients, staff and doctors.'],['Define','Three personas, three journey maps and five core system challenges.'],['Design','Six opportunity areas, a 3-layer architecture, then six rounds of screens from V1 to V6.'],['Deliver','Patient, doctor and admin workflows, designed in English and Marathi, with handoff.'],['Deploy','Taken live for the hospital pilot at Partex.AI.']];
+      var st=[['Discover','On-ground hospital visit, contextual observation at peak hours, and interviews with patients, staff and doctors.'],['Define','Three personas, three journey maps and five core system challenges.'],['Design','Six opportunity areas, a 3-layer architecture, then six rounds of screens from V1 to V6.'],['Deliver','Patient, doctor and admin workflows, designed in English and Marathi, with handoff.'],['Deploy','Taken live for the hospital pilot.']];
       h+='<div class="sr-steps">'+st.map(function(s,i){return '<div class="sr-step rv" style="transition-delay:'+(i*.12)+'s"><small>0'+(i+1)+'</small><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>'}).join('')+'</div></section>';
 
       /* 03 field */
       h+='<section class="sr-sec"><div class="sr-k rv"><b>03</b>Field research</div><h2 class="sr-h rv">Start where the <em>queue</em> starts</h2>';
       h+='<p class="sr-p rv">Interviews told me what people felt. Standing in the entrance, the corridors and at the desk showed me why. These are my own photographs from the visit.</p>';
-      var fg=[['field-queue-1','f1','The queue at the hospital entrance','Patients queueing at the hospital entrance'],['field-corridor','f2','A corridor outside the OPD rooms','Corridor of OPD rooms with patients waiting'],['field-signage-ground-right','f3','Department list, ground floor right','Department signage, ground floor right'],['field-noticeboard','f4','A notice board of printed lists','Notice board with printed lists'],['field-queue-2','f5','Another queue at the entrance','Second queue at the hospital entrance']];
+      var fg=[['field-queue-1','f1','The queue at the hospital entrance','Patients queueing at the hospital entrance'],['field-corridor','f2','A corridor outside the OPD rooms','Corridor of OPD rooms with patients waiting'],['field-signage-ground-right','f3','Department list, ground floor right','Department signage, ground floor right'],['field-noticeboard','f4','A notice board of printed lists','Notice board with printed lists']];
       h+='<div class="sr-mosaic">'+fg.map(function(f){return '<figure class="sr-fig '+f[1]+' rv"><img src="'+A(f[0]+'.webp')+'" alt="'+f[3]+'" loading="lazy" decoding="async"><figcaption>'+f[2]+'</figcaption></figure>'}).join('')+'</div>';
-      h+='<div class="sr-pills rv"><span class="sr-pill">On-ground hospital visit</span><span class="sr-pill">Contextual observation</span><span class="sr-pill">Stakeholder interviews</span><span class="sr-pill">Process walkthrough</span></div></section>';
+      h+='</section>';
 
       /* 04 people */
       h+='<section class="sr-sec"><div class="sr-k rv"><b>04</b>The people</div><h2 class="sr-h rv">Three roles, <em>three journeys</em></h2>';
@@ -1154,7 +1150,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<section class="sr-sec"><div class="sr-k rv"><b>05</b>The solution</div><h2 class="sr-h rv">Three layers on <em>one shared record</em></h2>';
       h+='<p class="sr-p rv">Six opportunity areas came out of the research: digital registration and token, smart OPD allocation, real-time queue tracking, guided navigation, a doctor dashboard with patient history, and digital prescriptions with follow-ups. I grouped them into three layers, one for each role.</p>';
       var ly=[['Layer 1','Patient',['Easy registration','Live queue visibility','Guided navigation']],['Layer 2','Admin',['Digital case paper','Automated OPD assignment']],['Layer 3','Doctor',['Structured patient data','Faster diagnosis support']]];
-      h+='<div class="sr-arch">'+ly.map(function(l){return '<div class="sr-layer rv"><span class="ix">'+l[0]+'</span><h4>'+l[1]+'</h4><ul>'+l[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="sr-bus rv">Ontosight Sarathi · one record across every role</div></section>';
+      h+='<div class="sr-arch">'+ly.map(function(l){return '<div class="sr-layer rv"><span class="ix">'+l[0]+'</span><h4>'+l[1]+'</h4><ul>'+l[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="sr-bus rv">Sarathi · one record across every role</div></section>';
 
       /* 06 design */
       h+='<section class="sr-sec"><div class="sr-k rv"><b>06</b>The design</div><h2 class="sr-h rv">Speak, tap, <em>or both</em></h2>';
@@ -1163,7 +1159,6 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<div class="sr-rail" tabindex="0" aria-label="Patient flow screens">'+pf.map(function(s,i){return '<figure>'+D(s[0]+'.webp','Sarathi '+s[1]+' screen')+'<figcaption><b>0'+(i+1)+' · '+s[1]+'</b>'+s[3]+'</figcaption></figure>'}).join('')+'</div>';
       h+='<div style="height:56px"></div>';
       h+='<div class="sr-duo rv"><figure>'+D('doctor-home.webp','Sarathi doctor home screen')+'<figcaption><b>Doctor</b>View and manage patient appointments with voice commands, with details at hand.</figcaption></figure><figure>'+D('admin-home.webp','Sarathi admin home screen')+'<figcaption><b>Admin</b>Book appointments on a patient’s behalf, manage queues, record details quickly.</figcaption></figure><div class="tx"><div class="sr-k"><b>Roles</b></div><h3 class="sr-h" style="font-size:clamp(1.6rem,3vw,2.4rem)">The home screen follows the <em>role</em></h3><p>Same visual language, different first actions. The doctor starts from appointments; the admin starts from managing and booking on a patient\u2019s behalf.</p></div></div>';
-      h+='<div class="sr-lang rv"><div class="dev"><img id="sr-lang-img" src="'+A('master-en.webp')+'" alt="Sarathi workflow picker" decoding="async"></div><div><div class="sr-k"><b>Language</b></div><h3 class="sr-h" style="font-size:clamp(1.8rem,3.6vw,2.8rem);max-width:18ch">The whole flow in <em>Marathi</em></h3><p class="sr-p">Patient, doctor and admin workflows are designed in full in both languages, not just translated labels. Try it.</p><div class="sr-seg" id="sr-seg"><button aria-pressed="true" data-sr-l="en">English</button><button aria-pressed="false" data-sr-l="mr">मराठी</button></div></div></div>';
       var dc=[['Voice first, never voice only','Tap to speak is the main path. Manual booking is one tap below it, so nobody is stranded when speaking is not an option.'],['Two big actions per role','Each home screen offers two large, well-labelled actions. Fewer choices, fewer wrong turns.'],['Two ways in','Mobile number or Aadhaar. People use the identity they have on hand.'],['Large type, soft surfaces','Big touch targets, generous spacing and one idea per screen, for tired people on small phones.']];
       h+='<div class="sr-dec">'+dc.map(function(o,i){return '<div class="sr-card rv"><span class="ix">DECISION 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
 
@@ -1346,8 +1341,6 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     rt.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('[data-sr-p]');
       if(b){$$('#sr-ptabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});var body=$('#sr-pbody');body.innerHTML=SR.persona(b.dataset.srP);var c=body.querySelector('.sr-curve');requestAnimationFrame(function(){requestAnimationFrame(function(){c&&c.classList.add('in')})});return}
-      var l=e.target.closest&&e.target.closest('[data-sr-l]');
-      if(l){$$('#sr-seg button').forEach(function(x){x.setAttribute('aria-pressed',x===l)});var im=$('#sr-lang-img');im.classList.add('sw');setTimeout(function(){im.src=SR.A(l.dataset.srL==='mr'?'master-mr.webp':'master-en.webp');im.classList.remove('sw')},260)}
     });
   })();
   function render(p){
