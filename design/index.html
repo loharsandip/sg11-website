@@ -102,7 +102,8 @@ body[data-page="passions"] .g1,body[data-page="passions"] .g2{opacity:.04}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:72px}
 .nav .mark{grid-column:1;justify-self:start}
 .nav nav{grid-column:2;justify-self:center}
-.nav .tbtn{grid-column:3;justify-self:end}
+.nav-r{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px}
+.nav-r .burger,.menu{display:none}
 .mark{display:block;line-height:0}
 .logo{height:37.4px;width:auto;display:block}
 :root:not([data-theme="light"]) .logo-b,:root[data-theme="light"] .logo-c{display:none}
@@ -421,7 +422,23 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   .nav ul{white-space:nowrap;gap:24px;justify-content:center}
   .nav li a{font-size:.72rem;letter-spacing:.12em;display:inline-block;padding:8px 0}
   .logo{height:33px}
-  .tbtn{width:38px;height:38px}
+  .tbtn{width:46px;height:46px}
+  .nav .wrap{align-items:center}
+  .nav nav{display:none}
+  .nav-r{order:2}
+  body:not([data-page="home"]) .burger{display:grid}
+  .burger:hover{transform:none}
+  .menu{display:flex;position:fixed;inset:0;z-index:95;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .menu.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+  .mclose{position:absolute;top:14px;right:max(16px,4vw)}
+  .mclose:hover{transform:none}
+  .menu ul{list-style:none;display:grid;gap:clamp(22px,5vh,40px);text-align:center}
+  .menu li{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s var(--ease)}
+  .menu.open li{opacity:1;transform:none}
+  .menu.open li:nth-child(1){transition-delay:.08s}.menu.open li:nth-child(2){transition-delay:.14s}.menu.open li:nth-child(3){transition-delay:.2s}.menu.open li:nth-child(4){transition-delay:.26s}
+  .menu a{display:inline-block;padding:6px 18px;font-family:var(--disp);font-size:clamp(2.6rem,12vw,3.8rem);line-height:1.1;letter-spacing:-.01em;color:var(--mute);transition:color .3s}
+  .menu a.active{color:var(--ink);font-style:italic}
+  .menu a:active{color:var(--accent)}
   section.page{padding-top:118px}
   #p-home{padding-top:136px}
   body[data-page="home"] #p-home{padding-top:136px}
@@ -451,12 +468,25 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       <li><a href="/mindfulness/" data-go="meditation">Mindfulness</a></li>
       <li><a href="/passion/" data-go="passions">Passion</a></li>
     </ul></nav>
+    <div class="nav-r">
     <button class="tbtn" id="theme" type="button" aria-label="Switch to light mode">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
+    <button class="tbtn burger" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button class="tbtn mclose" id="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <ul>
+    <li><a href="/" data-go="home">Homepage</a></li>
+    <li><a href="/design/" data-go="design">Design</a></li>
+    <li><a href="/mindfulness/" data-go="meditation">Mindfulness</a></li>
+    <li><a href="/passion/" data-go="passions">Passion</a></li>
+  </ul>
+</div>
 
 <main>
 <!-- HOME -->
@@ -851,7 +881,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     if(isCase(p)){var pr=proj(p.slice(5));meta[p]=caseMeta(pr);renderCase(p.slice(5))}
     pages.forEach(function(n){$('#p-'+n).hidden=(n!==sec)});
     doc.body.dataset.page=nav;
-    $$('.nav a[data-go]').forEach(function(a){a.classList.toggle('active',a.dataset.go===nav)});
+    $$('.nav a[data-go],.menu a[data-go]').forEach(function(a){a.classList.toggle('active',a.dataset.go===nav)});
     setMeta(p);
     cur=p;
   }
@@ -924,6 +954,19 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     });
   }
 
+
+  /* mobile menu */
+  var mn=$('#menu'), mb=$('#menu-btn'), mc=$('#menu-close');
+  function menuOpen(o){
+    mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',o?'false':'true');mb.setAttribute('aria-expanded',o?'true':'false');
+    doc.body.style.overflow=o?'hidden':'';
+    if(o){mc.focus()}else if(doc.activeElement&&mn.contains(doc.activeElement)){mb.focus()}
+  }
+  mb.addEventListener('click',function(){menuOpen(true)});
+  mc.addEventListener('click',function(){menuOpen(false)});
+  mn.addEventListener('click',function(e){if(e.target.closest('a[data-go]'))menuOpen(false)});
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open'))menuOpen(false)});
+  window.matchMedia('(min-width:821px)').addEventListener&&window.matchMedia('(min-width:821px)').addEventListener('change',function(e){if(e.matches)menuOpen(false)});
 
   /* theme switch */
   var root=doc.documentElement, tb=$('#theme');
