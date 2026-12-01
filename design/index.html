@@ -543,6 +543,19 @@ button.at-it{cursor:pointer}
 }
 @media (max-width:560px){.at-pl{grid-template-columns:1fr}.at-sw{grid-template-columns:repeat(2,1fr)}.sr-grid[style*="repeat(4"]{grid-template-columns:1fr!important}}
 @media (prefers-reduced-motion:reduce){.at-c{animation:none!important}}
+/* ===== Cars24 case study ===== */
+.ca-split{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,64px);align-items:start;margin-top:40px}
+.ca-split .at-fig{max-width:380px;justify-self:end}
+.ca-split .at-fig .im{background:#fff}
+.ca-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:40px;align-items:start}
+.ca-wf .im{background:#e9e8e6;border-radius:12px}
+.ca-now{display:grid;gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.ca-now>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(16px,3vw,48px);padding:22px 0;border-bottom:1px solid var(--line)}
+.ca-now small{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.ca-now b{font-family:var(--disp);font-weight:400;font-size:1.25rem;line-height:1.25}
+.ca-now p{margin:0;color:var(--mute);line-height:1.6;font-size:.96rem}
+.ca-now p i{font-style:normal;color:var(--ink)}
+@media(max-width:900px){.ca-split,.ca-two{grid-template-columns:1fr}.ca-split .at-fig{justify-self:start}.ca-now>div{grid-template-columns:1fr;gap:8px}}
 /* ===== OneScore case study ===== */
 .os-stage{background:
  radial-gradient(60% 70% at 50% 28%,rgba(92,108,255,.42),transparent 70%),
@@ -1000,97 +1013,117 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
      Each entry gets its own page at /design/<slug>/. After editing, run: python3 build.py -->
 <script type="application/json" id="projects-data">
 [
- {
-  "slug": "sarathi",
-  "title": "Sarathi",
-  "kind": "Health · Voice-first",
-  "custom": "sarathi",
-  "hue": 205,
-  "summary": "A voice-first hospital app that gives patients, doctors and admin staff one shared record, in English and Marathi. Designed end to end, from the first hospital visit to deployment.",
-  "role": "Product designer, end to end",
-  "team": "",
-  "timeline": "",
-  "tools": "Figma",
-  "todo": false,
-  "sections": [
-   {
-    "h": "The <em>problem<\/em>",
-    "p": [
-     "Who this was for and what was not working. Draft copy, to be replaced."
-    ]
-   },
-   {
-    "h": "My <em>role<\/em>",
-    "p": [
-     "What I owned and who I worked with. Draft copy, to be replaced."
-    ]
-   },
-   {
-    "h": "The <em>process<\/em>",
-    "p": [
-     "Research, journey mapping, information architecture, wireframes, testing. Draft copy, to be replaced."
+  {
+    "slug": "sarathi",
+    "title": "Sarathi",
+    "kind": "Health · Voice-first",
+    "custom": "sarathi",
+    "hue": 205,
+    "summary": "A voice-first hospital app that gives patients, doctors and admin staff one shared record, in English and Marathi. Designed end to end, from the first hospital visit to deployment.",
+    "role": "Product designer, end to end",
+    "team": "",
+    "timeline": "",
+    "tools": "Figma",
+    "todo": false,
+    "sections": [
+      {
+        "h": "The <em>problem</em>",
+        "p": [
+          "Who this was for and what was not working. Draft copy, to be replaced."
+        ]
+      },
+      {
+        "h": "My <em>role</em>",
+        "p": [
+          "What I owned and who I worked with. Draft copy, to be replaced."
+        ]
+      },
+      {
+        "h": "The <em>process</em>",
+        "p": [
+          "Research, journey mapping, information architecture, wireframes, testing. Draft copy, to be replaced."
+        ],
+        "shots": 2
+      },
+      {
+        "h": "The <em>solution</em>",
+        "p": [
+          "The key screens and decisions, and why. Draft copy, to be replaced."
+        ],
+        "shots": 2
+      },
+      {
+        "h": "The <em>outcome</em>",
+        "p": [
+          "The result that mattered most, with numbers where possible. Draft copy, to be replaced."
+        ]
+      }
     ],
-    "shots": 2
-   },
-   {
-    "h": "The <em>solution<\/em>",
-    "p": [
-     "The key screens and decisions, and why. Draft copy, to be replaced."
+    "thumb": [
+      "book-voice.webp",
+      "profile.webp"
     ],
-    "shots": 2
-   },
-   {
-    "h": "The <em>outcome<\/em>",
-    "p": [
-     "The result that mattered most, with numbers where possible. Draft copy, to be replaced."
-    ]
-   }
-  ],
-  "thumb": [
-   "book-voice.webp",
-   "profile.webp"
-  ],
-  "dir": "sarathi"
- },
- {
-  "slug": "onescore",
-  "title": "OneScore",
-  "kind": "Fintech · Concept redesign",
-  "custom": "onescore",
-  "dir": "onescore",
-  "hue": 236,
-  "summary": "A concept redesign of a free credit score app's home screen. One glance answers where you stand, and the rest of the app earns the right to answer what to do next. Audit, information architecture, wireframes and UI, with the business and the user held in the same frame.",
-  "role": "Product designer, end to end",
-  "team": "",
-  "timeline": "",
-  "tools": "Adobe XD",
-  "todo": false,
-  "thumb": [
-   "home.webp",
-   "offers.webp"
-  ],
-  "sections": []
- },
- {
-  "slug": "athena",
-  "title": "Athena",
-  "kind": "Enterprise · Supply chain",
-  "custom": "athena",
-  "dir": "athena",
-  "wide": true,
-  "hue": 196,
-  "summary": "A control tower for supply chain planners. It finds a disruption before it lands, prices it, lets the planner simulate a fix, gathers approvals and carries it out. Home, exception detail, simulation, collaboration and automation for an enterprise web product.",
-  "role": "Product designer, UX and UI",
-  "team": "",
-  "timeline": "",
-  "tools": "",
-  "todo": false,
-  "thumb": [
-   "home-urgency.webp",
-   "rec-collab.webp"
-  ],
-  "sections": []
- }
+    "dir": "sarathi"
+  },
+  {
+    "slug": "onescore",
+    "title": "OneScore",
+    "kind": "Fintech · Concept redesign",
+    "custom": "onescore",
+    "dir": "onescore",
+    "hue": 236,
+    "summary": "A concept redesign of a free credit score app's home screen. One glance answers where you stand, and the rest of the app earns the right to answer what to do next. Audit, information architecture, wireframes and UI, with the business and the user held in the same frame.",
+    "role": "Product designer, end to end",
+    "team": "",
+    "timeline": "",
+    "tools": "Adobe XD",
+    "todo": false,
+    "thumb": [
+      "home.webp",
+      "offers.webp"
+    ],
+    "sections": []
+  },
+  {
+    "slug": "athena",
+    "title": "Athena",
+    "kind": "Enterprise · Supply chain",
+    "custom": "athena",
+    "dir": "athena",
+    "wide": true,
+    "hue": 196,
+    "summary": "A control tower for supply chain planners. It finds a disruption before it lands, prices it, lets the planner simulate a fix, gathers approvals and carries it out. Home, exception detail, simulation, collaboration and automation for an enterprise web product.",
+    "role": "Product designer, UX and UI",
+    "team": "",
+    "timeline": "",
+    "tools": "",
+    "todo": false,
+    "thumb": [
+      "home-urgency.webp",
+      "rec-collab.webp"
+    ],
+    "sections": []
+  },
+  {
+    "slug": "cars24",
+    "title": "Cars24",
+    "kind": "Marketplace · UX assessment",
+    "custom": "cars24",
+    "dir": "cars24",
+    "wide": true,
+    "hue": 212,
+    "summary": "A heuristic review of India's used car marketplace: four strengths, four weaknesses and two concept features, a car comparison and a chatbot, sketched to fix them. Revisited against the live site.",
+    "role": "UX reviewer and designer",
+    "team": "",
+    "timeline": "",
+    "tools": "",
+    "todo": false,
+    "thumb": [
+      "wf-list.webp",
+      "wf-chat.webp"
+    ],
+    "sections": []
+  }
 ]
 </script>
 
@@ -1137,7 +1170,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
-    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:pr.custom==='athena'?AT:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
+    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:pr.custom==='athena'?AT:pr.custom==='cars24'?CA:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
     var h='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
     h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:28px">'+esc(pr.title)+'</h1>';
     h+='<p class="lede" style="margin-top:24px;max-width:56ch">'+esc(pr.summary)+'</p>';
@@ -1391,6 +1424,51 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     mount:function(){SR.mount();OS.pins('home')}
   };
   /* ===== Athena case study (enterprise) ===== */
+  var CA={
+    A:function(p){return (pathMode?'/':'')+'assets/cars24/'+p},
+    fig:function(f,alt,b,t,w,h,cls){return '<figure class="at-fig '+(cls||'')+' rv"><span class="im"><img src="'+CA.A(f)+'" alt="'+alt+'" loading="lazy" decoding="async" width="'+w+'" height="'+h+'"></span><figcaption><b>'+b+'</b>'+t+'</figcaption></figure>'},
+    cards:function(a,pre){return '<div class="sr-grid">'+a.map(function(o,i){return '<div class="sr-card rv"><span class="ix">'+(pre||'0')+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div>'},
+    sec:function(n,k,hd,lead){return '<section class="sr-sec"><div class="sr-k rv"><b>'+n+'</b>'+k+'</div><h2 class="sr-h rv">'+hd+'</h2>'+(lead?'<p class="sr-p rv">'+lead+'</p>':'')},
+    html:function(pr){
+      var A=CA.A,h='';
+      h+='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
+      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Marketplace · UX assessment</span>';
+      h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">Cars24</h1>';
+      h+='<p class="lede" style="margin-top:24px;max-width:58ch">A heuristic review of India’s used car marketplace. I looked for what works, named what gets in the way, and sketched two features to fix it. Then I went back to see what the live site does today.</p></div>';
+      h+='<div class="sr-stage at-stage" id="sr-stage"><span class="tag">Strengths · Weaknesses · Concepts</span><div class="at-scene"><div class="at-c at-c1"><img src="'+A('wf-chat.webp')+'" alt="Hand-drawn wireframe of a Cars24 landing page with a chatbot" decoding="async"></div><div class="at-c at-c3"><img src="'+A('wf-compare.webp')+'" alt="Hand-drawn wireframe of a car comparison table" decoding="async"></div><div class="at-c at-c2"><img src="'+A('wf-list.webp')+'" alt="Hand-drawn wireframe of a listing page with save and compare options" decoding="async"></div></div></div>';
+      h+='<div class="cmeta"><div><small>Role</small><span>UX reviewer and designer</span></div><div><small>Subject</small><span>Cars24 web app, buy and sell</span></div><div><small>Method</small><span>Heuristic assessment, 2021</span></div><div><small>Revisited</small><span>December 2026</span></div></div>';
+
+      h+=CA.sec('01','Why this app','A product I had <em>used for real</em>','I chose Cars24 for five reasons. The last one is the one that mattered.');
+      h+=CA.cards([['Popular','One of the best-known apps in India for buying and selling a second-hand car.'],['Web and mobile','It runs as a web application and as a mobile app, so I could judge both.'],['Easy to learn','A new user can find their way without being taught.'],['Personal','I used it myself when I was looking for a second-hand car for my father.'],['Neatly made','The design and aesthetics are kept tidy across the product.']])+'</section>';
+
+      h+=CA.sec('02','Who it serves','Buyers and sellers, <em>mostly working adults</em>','Two groups use the app: people buying a used car and people selling one. Most of them are salaried employees, businessmen and car dealers. I wrote down five things the product has to get right for them.');
+      h+=CA.cards([['Be authentic','The data it shows has to be true.'],['Be fair','It should give good deals to both buyers and sellers.'],['Be easy','Quick and efficient to use.'],['Be learnable','A smooth learning curve for new users.'],['Close the loop','Flows run end to end and acknowledge what the user did.']])+'</section>';
+
+      h+=CA.sec('03','The product in 2021','Where I <em>started</em>','The 2021 landing page asks a seller for their car’s make straight away, then walks through three steps: online evaluation, car inspection and sale at the best price. I judged it against the usability heuristics: visibility of system status, match with the real world, consistency, flexibility and efficiency, and the load it puts on a user’s memory.');
+      h+='<div class="ca-split"><p class="sr-p rv" style="margin:0">Buying and selling start from the same home page, but the page leads with the seller. A buyer is offered a single line, “Looking to buy a pre-owned car? View all cars”, under the brand grid. The page serves its purpose, and that is where my first two weaknesses came from.</p>'+CA.fig('site-2021.webp','Cars24 landing page in 2021 with the sell your car brand grid, three steps and branch locator','The landing page, 2021','Sell flow first, buy flow as a link.',668,1034)+'</div></section>';
+
+      h+=CA.sec('04','What works','Four <em>strengths</em>');
+      h+=CA.cards([['Meets user needs','It covers the goals for buying and selling, shows a wide range of cars and explains the hassle-free process of owning and selling one.'],['Minimal and tidy','A clean look and feel. Fonts, typefaces and infographics keep a clear visual hierarchy.'],['Visible system status','Selling runs as a wizard, and booking shows the process in stages, so the user knows the whole path.'],['Flexible and efficient','Novices get the flow quickly, the language is simple, and it works on mobile, laptop and desktop.']])+'</section>';
+
+      h+=CA.sec('05','What gets in the way','Four <em>weaknesses</em>');
+      h+=CA.cards([['Cognitive load','When searching for used cars there is a search bar in the header and another in the page body. It is unclear which to use.'],['Hierarchy','The page feels a little unorganised and the order of information is slightly off. It serves its purpose but does not engage.'],['Match with the real world','The sell flow asks for a phone number midway, for lead capture, which gets in the way of booking an appointment. In real life the order is the other way round.'],['Consistency','The buy wizard is horizontal and the sell wizard is vertical. The experience that starts on the landing page stumbles on the move into the wizard.']])+'</section>';
+
+      h+=CA.sec('06','What I proposed','Four fixes, <em>two sketched</em>','Four suggestions came out of the review: better listing controls, a customer assistant, consistency across flows, and a way to compare cars. I took the last two to paper.');
+      h+=CA.cards([['Better listing controls','On the buy page the filters sit at the top, so changing one means scrolling back up. Give users more control and freedom.'],['A customer assistant','Instead of asking a seller for data straight away, a chatbot can ask, learn the user’s purpose and send them to the right channel. It also collects leads that are genuinely interested.'],['One consistent system','Align process flows, wizards and hierarchy across the app.'],['Car comparison','Shortlist cars and see features, pros and cons side by side, so choosing is easier.']])+'<div class="ca-two"><div>'+CA.fig('wf-list.webp','Wireframe of a listing page with Save for later and Add to compare on every card','Listing, with compare','Every card gets Save for later and Add to compare. The filters stay with the search bar.',1400,951,'ca-wf')+'</div><div>'+CA.fig('wf-compare.webp','Wireframe of a compare page with three cars and a parameters table','The comparison','Up to three cars side by side, each removable and editable, with parameters and ratings below. N.A. is shown where data is missing.',1400,976,'ca-wf')+'</div></div>';
+      h+='<p class="sr-p rv" style="margin-top:34px">At the time, customer executives told users about available cars over the phone by looking things up in the system. A comparison page puts that conversation on screen and lets more leads convert without an executive on the call.</p>';
+      h+='<div class="ca-two" style="grid-template-columns:1.1fr .9fr"><div>'+CA.fig('wf-chat.webp','Wireframe of a landing page with a Cars24 chatbot offering Buy used car or Sell my car','The chatbot','It opens with “What are you looking for?” and two buttons, Buy used car and Sell my car. An infographic sits beside it.',1400,968,'ca-wf')+'</div><div class="os-quote rv" style="margin-top:0;font-size:clamp(1.1rem,1.9vw,1.5rem)">The landing page had no conversation between user and system. A chatbot starts one, and works out what the visitor wants before asking for anything.<small>The thinking</small></div></div></section>';
+
+      h+=CA.sec('07','The site today','Checking the <em>2021 findings</em> against cars24.com','I opened the live home page and a city listing page in December 2026. This is what I saw there, not a new assessment.');
+      var now=[['Search','One search, not two','The home page now has a single Search field. On the listing page, search sits inside the filters as “Search a brand or model”. The duplicate I flagged is gone.'],['Filters','They stay in view','The listing page keeps a filter column beside the cars: budget, make and model, fuel, transmission and owners. Changing one no longer means going back to the top.'],['Navigation','One bar for the whole business','Buy used car, Sell car, Loans, Challan, Car check and Insurance, plus new cars and bikes. A site that started with two tasks now covers ownership.'],['Services','Beyond buying and selling','Car valuation, scrapping and exchange, used car loans, vehicle history, RTO and odometer checks, FASTag, warranty and assured buyback sit under the same menu.'],['Comparison and chat','Not found','I did not find a compare control or a chat assistant on the home or listing pages. The word compare appears only in descriptive text. Both ideas still look open.'],['Not checked','The sell flow and the app','I did not walk through the sell wizard or the mobile app, so I cannot say whether the horizontal and vertical wizards were reconciled.']];
+      h+='<div class="ca-now">'+now.map(function(n){return '<div class="rv"><div><small>'+n[0]+'</small><b>'+n[1]+'</b></div><p>'+n[2]+'</p></div>'}).join('')+'</div>';
+      h+='<p class="sr-note rv">The 2021 assessment is from my Behance case study. The notes in this section come from the public site in December 2026 and were not user tested.</p></section>';
+
+      h+=CA.sec('08','Looking back','What I would <em>do differently</em>');
+      h+=CA.cards([['Add real users','This was a heuristic review. Watching a handful of sellers book a car would show which weaknesses actually cost people their appointment.'],['Rank the findings','Four weaknesses sit side by side. Scoring them by severity and effort would say which to fix first.'],['Test the sell flow first','Asking for a phone number midway is a business choice. I would test where drop-off is worst and what a later ask costs in leads.']])+'</section>';
+      return h;
+    },
+    mount:function(){SR.mount()}
+  };
   var AT={
     A:function(p){return (pathMode?'/':'')+'assets/athena/'+p},
     D:{
