@@ -306,6 +306,8 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .outcome small{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
 .shots{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
 .shots .ph{aspect-ratio:4/3;border-radius:10px}
+.sec.journey{margin-top:clamp(72px,9vw,128px);padding:clamp(28px,5vw,72px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(127,120,170,.10),rgba(127,120,170,.03))}
+@media (max-width:560px){.sec.journey{padding:26px 18px;border-radius:20px}}
 .tl{list-style:none;position:relative;padding-left:34px}
 .tl li::after{content:"";position:absolute;left:-27px;top:26px;bottom:-10px;width:1px;background:var(--line)}
 .tl li:last-child::after{display:none}
@@ -723,7 +725,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       <div id="projects"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec journey">
       <div class="sec-head rv"><h3 class="lg">The <em>journey</em></h3></div>
       <ul class="tl rv">
         <li><span class="when">Jul 2026 – Present</span><div><h4>Blitzy</h4><p class="role">Senior Product Designer <span>Pune · Hybrid</span></p><p class="niche">Autonomous software development for enterprise engineering teams.</p><p class="brief">Designing the product experience for an AI platform that plans, builds and validates software across large enterprise codebases.</p></div></li>
