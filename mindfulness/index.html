@@ -496,6 +496,142 @@ a.proj-head{display:grid}
  .sr-tabs{display:flex;overflow-x:auto}
 }
 @media (prefers-reduced-motion:reduce){.sr-stage .dev{animation:none!important}}
+/* ===== OneScore case study ===== */
+.os-stage{background:
+ radial-gradient(60% 70% at 50% 28%,rgba(92,108,255,.42),transparent 70%),
+ radial-gradient(40% 50% at 10% 92%,rgba(60,50,200,.36),transparent 70%),
+ radial-gradient(40% 50% at 92% 86%,rgba(62,194,75,.14),transparent 70%),rgba(127,120,170,.07)}
+.os-quote{margin:34px 0 0;padding:clamp(22px,3.4vw,38px) clamp(22px,3.6vw,44px);border-radius:22px;border:1px solid var(--line);border-left:2px solid var(--accent);background:rgba(127,120,170,.06);font-family:var(--disp);font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.32;max-width:44ch}
+.os-quote small{display:block;margin-top:14px;font-family:var(--body);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.os-two{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.4vw,32px);margin-top:44px;align-items:stretch}
+.os-job{padding:26px 24px;border-radius:22px;border:1px solid var(--line);background:rgba(127,120,170,.06)}
+.os-job.biz{background:linear-gradient(180deg,rgba(183,148,255,.1),transparent 80%)}
+.os-job h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0}
+.os-job ol{list-style:none;margin:16px 0 0;padding:0;counter-reset:j}
+.os-job li{counter-increment:j;display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-family:var(--disp);font-size:1.3rem;line-height:1.2}
+.os-job li::before{content:counter(j,decimal-leading-zero);font-family:var(--body);font-size:.7rem;letter-spacing:.14em;color:var(--mute);min-width:26px}
+.os-mid{display:grid;place-items:center;text-align:center;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);gap:10px;writing-mode:horizontal-tb}
+.os-mid i{display:block;width:1px;height:48px;background:linear-gradient(var(--line),var(--accent))}
+.os-mid b{font-weight:500;color:var(--accent);padding:10px 14px;border:1px dashed var(--accent);border-radius:99px}
+.os-tension{margin-top:20px;padding:18px 22px;border-radius:14px;border-left:2px solid #ff9a7a;background:rgba(255,154,122,.08);font-family:var(--disp);font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.3;max-width:62ch}
+.os-tension small{display:block;font-family:var(--body);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#ff9a7a;margin-bottom:6px}
+.os-audit{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.os-before{position:sticky;top:96px}
+.os-bf{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.os-bf img{display:block;width:100%;height:auto}
+.os-cap{margin-top:12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.os-pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--accent);color:#0b0c14;font:600 .72rem/1 var(--body);display:grid;place-items:center;border:2px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 0 rgba(183,148,255,.55);animation:ospulse 2.6s ease-out infinite;transition:transform .3s var(--ease)}
+.os-pin.on,.os-pin:hover{transform:scale(1.22);animation:none;box-shadow:0 0 0 7px rgba(183,148,255,.35)}
+@keyframes ospulse{0%{box-shadow:0 0 0 0 rgba(183,148,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(183,148,255,0)}}
+.os-flaws{display:grid;gap:14px}
+.os-flaw{padding:24px 24px 22px;border-radius:20px;border:1px solid var(--line);background:rgba(127,120,170,.05);transition:border-color .4s,background .4s}
+.os-flaw.on,.os-flaw:hover{border-color:var(--accent);background:rgba(183,148,255,.07)}
+.os-flaw .ix{font-size:.72rem;letter-spacing:.16em;color:var(--accent)}
+.os-flaw h4{font-family:var(--disp);font-weight:400;font-size:1.5rem;line-height:1.15;margin-top:8px}
+.os-flaw>p{color:var(--mute);font-size:.93rem;margin-top:8px}
+.os-cost{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.os-cost div{padding:14px 14px 0 0}
+.os-cost div+div{padding-left:14px;border-left:1px solid var(--line)}
+.os-cost small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.os-cost div:last-child small{color:var(--accent)}
+.os-cost span{font-size:.88rem;line-height:1.45}
+.os-opp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.os-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.os-app{border-radius:22px;border:1px solid var(--line);background:rgba(127,120,170,.05);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,transform .6s var(--ease)}
+.os-app:hover{border-color:var(--accent);transform:translateY(-4px)}
+.os-shot{position:relative;height:340px;overflow:hidden;display:flex;gap:10px;justify-content:center;padding:22px 22px 0;background:radial-gradient(80% 60% at 50% 0%,rgba(127,120,170,.16),transparent 80%)}
+.os-shot img{display:block;height:auto;width:100%;max-width:210px;align-self:flex-start;border-radius:14px 14px 0 0;box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.os-shot.pair img{max-width:48%}
+.os-shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--bg))}
+.os-app .tx{padding:20px 22px 24px}
+.os-app h4{font-family:var(--disp);font-weight:400;font-size:1.6rem}
+.os-app p{color:var(--mute);font-size:.9rem;margin-top:8px}
+.os-app .les{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-size:.9rem}
+.os-app .les b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+.os-took{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.os-took>div{padding:22px;border-radius:18px;border:1px solid var(--line)}
+.os-took h5{margin:0 0 10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--accent)}
+.os-took .left h5{color:#ff9a7a}
+.os-took li{list-style:none;padding:8px 0 8px 22px;position:relative;font-size:.93rem;border-top:1px solid var(--line)}
+.os-took ul{margin:0;padding:0}.os-took li:first-child{border-top:0}
+.os-took li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.os-took .left li::before{background:#ff9a7a}
+.os-flow{margin-top:40px;padding:clamp(22px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:rgba(127,120,170,.05);display:flex;flex-direction:column;align-items:center}
+.os-n{padding:12px 24px;border:1.5px solid var(--accent);border-radius:99px;font-size:.92rem;text-align:center;background:var(--bg)}
+.os-n.box{border-radius:12px;min-width:120px}
+.os-n.dec{border-radius:14px;max-width:340px;border-style:dashed;color:var(--mute);line-height:1.4}
+.os-n.dec b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+.os-v{width:1px;height:30px;background:var(--accent)}
+.os-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;max-width:760px;position:relative;padding-top:30px}
+.os-row::before{content:"";position:absolute;top:0;left:calc(12.5% - 5px);right:calc(12.5% - 5px);height:1px;background:var(--accent)}
+.os-row>div{position:relative;display:flex;flex-direction:column;align-items:center}
+.os-row>div::before{content:"";position:absolute;top:-30px;height:30px;width:1px;background:var(--accent)}
+.os-row .kids{display:flex;flex-direction:column;align-items:center}
+.os-row .kids .os-v{height:20px}
+.os-row .os-n.pill{padding:9px 16px;font-size:.84rem;margin-top:0;border-color:var(--line);color:var(--mute)}
+.os-ia{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}
+.os-ia>div{padding:26px 24px;border-radius:22px;border:1px solid var(--line);background:rgba(127,120,170,.05)}
+.os-ia h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin:0;color:#ff9a7a}
+.os-ia .aft h4{color:var(--accent)}
+.os-ia .aft{background:linear-gradient(180deg,rgba(183,148,255,.1),transparent 80%)}
+.os-stack{display:grid;gap:8px;margin-top:16px}
+.os-stack span{display:block;padding:11px 14px;border-radius:10px;border:1px dashed var(--line);font-size:.88rem;color:var(--mute)}
+.os-tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.os-tabs3>div{padding:16px 16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(127,120,170,.06)}
+.os-tabs3 small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.os-tabs3 b{display:block;font-family:var(--disp);font-weight:400;font-size:1.5rem;margin-top:4px}
+.os-tabs3 ul{list-style:none;margin:10px 0 0;padding:0}
+.os-tabs3 li{padding:7px 0;border-top:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.os-av{margin-top:12px;padding:11px 14px;border-radius:99px;border:1px dashed var(--accent);font-size:.82rem;color:var(--accent);text-align:center}
+.os-paper{margin:40px 0 0;padding:clamp(16px,3vw,34px);border-radius:24px;border:1px solid var(--line);background:rgba(127,120,170,.06);overflow-x:auto}
+.os-paper img{display:block;width:100%;min-width:620px;height:auto;border-radius:10px;box-shadow:0 24px 50px -24px rgba(0,0,0,.55)}
+.os-view{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:36px;padding:clamp(22px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 80% at 20% 30%,rgba(92,108,255,.24),transparent 70%),rgba(127,120,170,.05)}
+.os-phone{width:100%}
+.os-scr{position:relative;width:100%;height:100%;border-radius:11% / 5.1%;overflow:hidden;background:#f4f3fb}
+.os-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;border-radius:0}
+.os-scr img.on{opacity:1}
+.os-pl{display:grid;gap:8px;margin-top:22px}
+.os-pl button{display:grid;grid-template-columns:30px 1fr;gap:12px;text-align:left;font:inherit;color:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:none;cursor:pointer;transition:border-color .3s,background .3s}
+.os-pl button:hover,.os-pl button.on{border-color:var(--accent);background:rgba(183,148,255,.08)}
+.os-pl b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#0b0c14;font-size:.72rem;font-weight:600}
+.os-pl span{font-size:.95rem;font-weight:500}
+.os-pl em{display:none;grid-column:2;font-style:normal;font-size:.88rem;color:var(--mute);margin-top:-2px}
+.os-pl button.on em{display:block}
+.os-gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.os-g{padding:26px 22px 22px;border-radius:22px;border:1px solid var(--line);background:rgba(127,120,170,.05);text-align:center}
+.os-g svg{width:100%;max-width:260px;height:auto;overflow:visible}
+.os-g .rot{transform-origin:100px 100px;transform:rotate(150deg);transition:transform 1.8s cubic-bezier(.2,1.15,.3,1)}
+.in .os-g .rot,.os-g.in .rot{transform:rotate(var(--a))}
+.os-g .sc{font-family:var(--disp);font-size:2.6rem;line-height:1;margin-top:-6px}
+.os-g .sc small{font-family:var(--body);font-size:.8rem;color:var(--mute)}
+.os-g .vd{display:inline-block;margin-top:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.os-g .vd.ok{background:rgba(62,194,75,.16);color:#58d466}
+.os-g .vd.bad{background:rgba(245,160,42,.16);color:#f5a02a}
+:root[data-theme="light"] .os-g .vd.ok{color:#17802a}:root[data-theme="light"] .os-g .vd.bad{color:#9a5a00}
+.os-g p{color:var(--mute);font-size:.88rem;margin-top:10px}
+.os-dec{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.os-dec .sr-card dl{margin:16px 0 0;display:grid;gap:0}
+.os-dec .sr-card dl div{padding:11px 0;border-top:1px solid var(--line)}
+.os-dec dt{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.os-dec dt.t{color:#ff9a7a}
+.os-dec dd{margin:0;font-size:.9rem;color:var(--ink);line-height:1.5}
+.os-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
+.os-metrics ul{list-style:none;margin:14px 0 0;padding:0}
+.os-metrics li{padding:9px 0 9px 20px;position:relative;border-top:1px solid var(--line);font-size:.9rem;color:var(--mute)}
+.os-metrics li::before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent)}
+.os-metrics .guard{grid-column:1/-1;border-style:dashed;border-color:#ff9a7a}
+.os-metrics .guard .ix{color:#ff9a7a}
+.os-metrics .guard li::before{border-color:#ff9a7a}
+@media (max-width:900px){
+ .os-two{grid-template-columns:1fr}.os-mid{grid-auto-flow:column;grid-template-columns:auto}.os-mid i{width:48px;height:1px}
+ .os-audit{grid-template-columns:1fr}.os-before{position:static;max-width:320px}
+ .os-cost{grid-template-columns:1fr}.os-cost div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:12px}
+ .os-opp,.os-trio,.os-took,.os-ia,.os-dec,.os-metrics,.os-gauges{grid-template-columns:1fr}
+ .os-view{grid-template-columns:1fr;justify-items:center}.os-view>.os-side{width:100%}.os-phone{width:min(260px,70vw)}
+ .os-row{grid-template-columns:1fr 1fr;padding-top:0;gap:22px 14px}.os-row::before,.os-row>div::before{display:none}
+ .os-tabs3{grid-template-columns:1fr}
+ .os-shot{height:300px}
+}
 /* touch feedback: tiles press in, brighten and ripple from the fingertip */
 .door,.tile,.card,.proj-head{-webkit-tap-highlight-color:transparent}
 .door{transition:flex .8s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -631,6 +767,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   .js .rv:not(.in){opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+.os-scr .os-pin{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:.62rem;border-width:1.5px}
 </style>
 </head>
 <body data-page="meditation">
@@ -866,7 +1003,27 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   "thumb": [
    "home.webp",
    "book-voice.webp"
-  ]
+  ],
+  "dir": "sarathi"
+ },
+ {
+  "slug": "onescore",
+  "title": "OneScore",
+  "kind": "Fintech · Concept redesign",
+  "custom": "onescore",
+  "dir": "onescore",
+  "hue": 236,
+  "summary": "A concept redesign of a free credit score app's home screen. One glance answers where you stand, and the rest of the app earns the right to answer what to do next. Audit, information architecture, wireframes and UI, with the business and the user held in the same frame.",
+  "role": "Product designer, end to end",
+  "team": "",
+  "timeline": "",
+  "tools": "Adobe XD",
+  "todo": false,
+  "thumb": [
+   "home.webp",
+   "offers.webp"
+  ],
+  "sections": []
  }
 ]
 </script>
@@ -908,13 +1065,13 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     var el=$('#projects'); if(!el)return;
     el.className='ptiles';
     el.innerHTML=projects.map(function(pr,i){
-      var th=(pr.thumb||[]).map(function(f,k){return '<span class="pt-dev pt-d'+(k+1)+'"><img src="'+(pathMode?'/':'')+'assets/sarathi/'+esc(f)+'" alt="" loading="lazy" decoding="async"></span>'}).join('');
+      var th=(pr.thumb||[]).map(function(f,k){return '<span class="pt-dev pt-d'+(k+1)+'"><img src="'+(pathMode?'/':'')+'assets/'+esc(pr.dir||'sarathi')+'/'+esc(f)+'" alt="" loading="lazy" decoding="async"></span>'}).join('');
       return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img" style="--h:'+esc(pr.hue)+'">'+th+'</span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(pr.kind)+'</span></a>';
     }).join('');
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
-    if(pr.custom==='sarathi'){var hh=SR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'" data-peek="'+esc(nx.hue)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;SR.mount();return}
+    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'" data-peek="'+esc(nx.hue)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
     var h='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
     h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:28px">'+esc(pr.title)+'</h1>';
     h+='<p class="lede" style="margin-top:24px;max-width:56ch">'+esc(pr.summary)+'</p>';
@@ -1038,6 +1195,152 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     countOne:function(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1300),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(f)})(t0)},
     count:function(root,now){$$('#case-root .sr-num').forEach(function(el){el.textContent=el.dataset.to+(el.dataset.suf||'')})}
   };
+  /* ===== OneScore case study (rich page) ===== */
+  var OS={
+    A:function(p){return (pathMode?'/':'')+'assets/onescore/'+p},
+    scr:{
+      home:{tab:'Home',pins:[
+        [21,36,'A gauge before a number','Where the needle sits in the range reads faster than any digit. The colour band does the first read.'],
+        [86,29,'A verdict in words','Excellent, Poor. Colour is the second signal, never the only one.'],
+        [84,40,'One door per bureau','View summary lives inside each card, so there is no toggle to set wrong.'],
+        [58,74,'Insights, not a chart','An on-time streak and credit age replace a three-month graph that rarely had anything to say.'],
+        [32,91.5,'Three places, not one scroll','Home, Offers, Blogs. Only the active tab is in full colour.']]},
+      score:{tab:'Score detail',pins:[
+        [10.5,8.5,'A clear way back','One level deep, one tap to return. People never wonder where they are.'],
+        [88,19,'The same gauge, bigger','The Home card opens into the full picture, so nothing has to be learned twice.'],
+        [88,40,'Score, scale, freshness','The number, the range it sits in and the date it was last updated, in that order.'],
+        [50,54,'Factors as verdicts','Payments 5/7, Limits 68%, Age 1Y 9M: each has a value, a word and a tint.']]},
+      offers:{tab:'Offers',pins:[
+        [5,22,'Relevance is the promise','The headline says the offers depend on your scores. That is the reason to be here.'],
+        [50,52,'One confident offer','A single, clear decision beats a shelf of weak ones. OneCard leads.'],
+        [50,83,'Two kinds of readiness','Apply now for people who are ready. Explore for people who are not yet.'],
+        [50,91.5,'Opt in, never ambushed','The commercial content has its own tab. Nobody meets it before their score.']]}
+    },
+    before:[[49.7,44.3,1],[68,53,3],[27,13.8,4]],
+    flaws:[
+      ['01','A toggle that rewrites the screen','The Experian and CIBIL switch sits between the history graph and the summary, but it changes the data on both sides of itself.','It is hard to tell which bureau a number belongs to. People misread, then stop trusting.','A product built on trust cannot afford confusion about the one thing it measures.','Each bureau gets its own card. No hidden mode.'],
+      ['02','An “Improve score” button that goes nowhere','The call to action promises help, then leads nowhere.','The promise breaks at the moment the person is most motivated to act.','The best engagement moment in the app is wasted, with no lesson and no offer behind it.','Insights on Home, plus real Offers and Blogs tabs to land on.'],
+      ['03','Bell icons that are not notifications','Each report breakup carries a bell, which suggests there is a notification inside it.','People tap for alerts that do not exist. Small false signals add up to distrust.','Noise on a screen about money lowers confidence.','The bells go. Status is a word, not a symbol.'],
+      ['04','Verdicts that fail contrast','Excellent, Fair and Poor are set in colours that miss the contrast ratio.','The one word that matters most is the hardest to read, especially for low vision or in sunlight.','Every person who cannot read the verdict is a person the app has failed.','A larger verdict in plain words, with colour as the second signal, not the only one.']
+    ],
+    gauge:function(score,vd,cls,label,note){
+      var t=(score-300)/600,a=150+t*240,seg=[['#e5483b',0],['#f5a02a',.25],['#f7d33b',.5],['#3ec24b',.75]];
+      function p(d,r){var x=d*Math.PI/180;return (100+r*Math.cos(x)).toFixed(2)+' '+(100+r*Math.sin(x)).toFixed(2)}
+      var arcs=seg.map(function(s){var a0=150+s[1]*240+1.2,a1=150+(s[1]+.25)*240-1.2;return '<path d="M'+p(a0,76)+' A76 76 0 0 1 '+p(a1,76)+'" fill="none" stroke="'+s[0]+'" stroke-width="20"/>'}).join('');
+      return '<div class="os-g"><svg viewBox="0 0 200 170" role="img" aria-label="'+label+' score '+score+' out of 900">'+arcs+'<g class="rot" style="--a:'+a.toFixed(1)+'deg"><path d="M-8 -4 L70 0 L-8 4 Z" transform="translate(100 100)" fill="currentColor"/></g><circle cx="100" cy="100" r="9" fill="currentColor"/></svg><div class="sc">'+score+'<small> /900</small></div><span class="vd '+cls+'">'+vd+'</span><p><b>'+label+'.</b> '+note+'</p></div>';
+    },
+    html:function(pr){
+      var A=OS.A,h='';
+      function sec(n,k,t,p){return '<section class="sr-sec"><div class="sr-k rv"><b>'+n+'</b>'+k+'</div><h2 class="sr-h rv">'+t+'</h2>'+(p?'<p class="sr-p rv">'+p+'</p>':'')}
+      function im(f,alt,w,hh){return '<img src="'+A(f)+'" alt="'+alt+'" loading="lazy" decoding="async"'+(w?' width="'+w+'" height="'+hh+'"':'')+'>'}
+      h+='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
+      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Fintech · Concept redesign</span>';
+      h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">OneScore</h1>';
+      h+='<p class="lede" style="margin-top:24px;max-width:58ch">A free credit score app with a quiet business problem. I redesigned its home screen so one glance answers “where do I stand?”, and the rest of the app earns the right to answer “what do I do next?”</p></div>';
+      h+='<div class="sr-stage os-stage" id="sr-stage"><span class="tag">Home · Score detail · Offers</span><div class="d1 dev">'+im('offers.webp','OneScore Offers screen with a OneCard offer')+'</div><div class="d3 dev">'+im('score.webp','OneScore Experian score detail screen')+'</div><div class="d2 dev">'+im('home.webp','OneScore Home screen with Experian and CIBIL gauges')+'</div></div>';
+      h+='<div class="cmeta"><div><small>Role</small><span>Product designer, end to end</span></div><div><small>Scope</small><span>Audit, IA, wireframes, UI</span></div><div><small>Focus</small><span>Home screen, navigation, hierarchy</span></div><div><small>Tools</small><span>Adobe XD · 2021</span></div></div>';
+
+      /* 01 brief */
+      h+=sec('01','The brief','A one-line brief with <em>three goals</em>','');
+      h+='<blockquote class="os-quote rv">Reimagine the home screen from an information architecture as well as a visual design perspective. Improve information hierarchy, navigation and provide a delightful experience.<small>The brief</small></blockquote>';
+      var g3=[['Hierarchy','The most important thing, the score, should be unmissable. Everything else should know its place.'],['Navigation','A person should always know where they are, where else they can go, and how to get back.'],['Delight','Checking a credit score is a slightly anxious moment. The screen should leave people calmer and more capable than before.']];
+      h+='<div class="sr-grid">'+g3.map(function(o,i){return '<div class="sr-card rv"><span class="ix">GOAL 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div>';
+      h+='<div class="sr-nums rv"><div><div class="sr-num" data-to="4">0</div><small>UX flaws found in the audit</small></div><div><div class="sr-num" data-to="3">0</div><small>apps benchmarked</small></div><div><div class="sr-num" data-to="5">0</div><small>steps, audit to UI</small></div><div><div class="sr-num" data-to="3">0</div><small>tabs, from one long scroll</small></div></div></section>';
+
+      /* 02 business */
+      h+=sec('02','The business behind the screen','A free app that has to <em>earn its keep</em>','OneScore is free, ad-free and spam-free. It is built by FPL Technologies, the company behind the OneCard credit card. That context changes what a good home screen is.');
+      h+='<p class="sr-p rv">A free credit score is not charity, and it is not the product. It is the reason a person installs the app, comes back every month and starts to trust it. Trust is what makes a later offer feel like help instead of a sales pitch.</p>';
+      h+='<div class="os-two rv"><div class="os-job"><h4>The person’s job</h4><ol><li>Know where I stand</li><li>Understand why</li><li>Improve it</li></ol></div><div class="os-mid"><i></i><b>One home screen</b><i></i></div><div class="os-job biz"><h4>The business’s job</h4><ol><li>Earn trust</li><li>Bring people back</li><li>Offer something relevant</li></ol></div></div>';
+      h+='<div class="os-tension rv"><small>The tension</small>The moment you sell hardest is the moment you lose the trust that made the sale possible.</div>';
+      var rl=[['The score comes first','Nothing sits between the person and their number. No banner, no pop-up, no promotion above it.'],['Offers are a place, not an interruption','Commercial content gets its own tab. People who want it can find it. Everyone else is never ambushed.'],['Every number gets a next step','A score with no explanation is just anxiety. Each one should lead to a reason and an action.']];
+      h+='<div class="sr-grid">'+rl.map(function(o,i){return '<div class="sr-card rv"><span class="ix">RULE 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 03 process */
+      h+=sec('03','The process','Five steps, one <em>question each</em>','');
+      var st=[['App analysis','What does it do, and where does it let people down? Feature list, users, data flow, UX flaws, scope for improvement.'],['Market research','What do people already expect from this category? Features, strengths and USPs of comparable apps.'],['Data mapping','How should the information be organised? The architecture and the data flow for the screen.'],['Wireframe','Where does everything live? Low-fidelity sketches of the home screen and its neighbours.'],['Visual design','How should it feel? The visual design and mockups for the home screen UI.']];
+      h+='<div class="sr-steps">'+st.map(function(s,i){return '<div class="sr-step rv" style="transition-delay:'+(i*.12)+'s"><small>0'+(i+1)+'</small><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 04 audit */
+      h+=sec('04','The audit','Where the existing app <em>lets people down</em>','I listed what the app does, then used it the way a first-time visitor would. It shows an Experian and a CIBIL score, plots each bureau’s history, breaks each score into a summary and publishes educational blogs. Four problems stood out. For each one I asked two questions: what does it cost the person, and what does it cost the business?');
+      h+='<div class="os-audit"><div class="os-before rv"><div class="os-bf" id="os-bf">'+im('before.webp','The existing OneScore home screen before the redesign',366,984)+OS.before.map(function(b){return '<button class="os-pin" style="left:'+b[0]+'%;top:'+b[1]+'%" data-os-f="'+b[2]+'" aria-label="Flaw '+b[2]+'">'+b[2]+'</button>'}).join('')+'</div><div class="os-cap">Before · the existing app</div></div>';
+      h+='<div class="os-flaws">'+OS.flaws.map(function(f){return '<div class="os-flaw rv" data-os-fl="'+(+f[0])+'"><span class="ix">FLAW '+f[0]+'</span><h4>'+f[1]+'</h4><p>'+f[2]+'</p><div class="os-cost"><div><small>Cost to the person</small><span>'+f[3]+'</span></div><div><small>Cost to the business</small><span>'+f[4]+'</span></div><div><small>My response</small><span>'+f[5]+'</span></div></div></div>'}).join('')+'</div></div>';
+      h+='<div class="os-opp"><div class="sr-card rv"><span class="ix">OPPORTUNITY</span><h4>A graph that gains one dot a month</h4><p>The history chart covered three months and could not be explored. Reports refresh about every 31 days, so it grows by a single point each month and has almost nothing to say. I replaced it with insights.</p></div><div class="sr-card rv"><span class="ix">OPPORTUNITY</span><h4>No place for the product behind the app</h4><p>OneCard has no surface in the app that its own company built. A score-aware Offers tab turns goodwill into leads without ever touching the score.</p></div></div></section>';
+
+      /* 05 market */
+      h+=sec('05','Market research','What the category <em>already teaches</em>','I looked at three apps that give people the same thing: a credit score and a reason to trust it.');
+      h+='<div class="os-trio"><div class="os-app rv"><div class="os-shot pair">'+im('pb-home.webp','Paisabazaar credit score screen')+im('pb-offers.webp','Paisabazaar personalised offers screen')+'</div><div class="tx"><h4>Paisabazaar</h4><p>Tabs for four bureaus, a speedometer gauge as the hero and credit factors beneath it. Personalised offers sit beside the score and in a tab of their own.</p><div class="les"><b>What it teaches</b>A gauge shows range, not just a number. Offers deserve a place of their own.</div></div></div>';
+      h+='<div class="os-app rv"><div class="os-shot">'+im('cred.webp','Cred credit score screen')+'</div><div class="tx"><h4>Cred</h4><p>A quiet dark screen with one card per bureau: a ring, a one-word verdict and a single View report button.</p><div class="les"><b>What it teaches</b>Keep bureaus separate, and give each card one clear action.</div></div></div>';
+      h+='<div class="os-app rv"><div class="os-shot">'+im('rupyz.webp','Rupyz credit score screen')+'</div><div class="tx"><h4>Rupyz</h4><p>Risk rank, score insights, loans, facility mix, missed repayments and ownership mix, all on one long scroll.</p><div class="les"><b>What it teaches</b>Depth is valuable, but it belongs one level below the home screen.</div></div></div></div>';
+      h+='<div class="os-took"><div class="rv"><h5>What I took</h5><ul><li>Colour to express the range of a score</li><li>Detailed bureau reports on a separate screen</li><li>Personalised offers to engage people</li></ul></div><div class="left rv"><h5>What I left</h5><ul><li>Rupyz’s density on the home screen</li><li>A single bureau as the hero. OneScore’s promise is both, side by side.</li></ul></div></div></section>';
+
+      /* 06 IA */
+      h+=sec('06','Data mapping','Organise by what people <em>want to do</em>','Before drawing anything I mapped how a person moves through the app. They sign up with a contact number, email and PAN, which the system validates. Then there are four destinations, and the old home screen was trying to be all of them at once.');
+      h+='<div class="os-flow rv"><div class="os-n">OneScore sign up</div><div class="os-v"></div><div class="os-n dec"><b>System validates</b>Contact number, email and PAN</div><div class="os-v"></div><div class="os-row"><div><div class="os-n box">Dashboard</div><div class="kids"><div class="os-v"></div><div class="os-n pill">Experian score</div><div class="os-v"></div><div class="os-n pill">CIBIL score</div></div></div><div><div class="os-n box">Offers</div></div><div><div class="os-n box">Profile</div></div><div><div class="os-n box">Blogs</div></div></div></div>';
+      h+='<div class="os-ia"><div class="bef rv"><h4>Before · one long scroll</h4><div class="os-stack"><span>Two bureau score tiles</span><span>Score history graph</span><span>Experian / CIBIL toggle</span><span>Credit report summary</span><span>Blogs carousel</span><span>Share with friends</span></div></div>';
+      h+='<div class="aft rv"><h4>After · three places, by intent</h4><div class="os-tabs3"><div><small>Know</small><b>Home</b><ul><li>Two bureau cards</li><li>Insights for you</li><li>Score detail, one tap down</li></ul></div><div><small>Act</small><b>Offers</b><ul><li>Score-aware offers</li><li>OneCard, apply or explore</li></ul></div><div><small>Learn</small><b>Blogs</b><ul><li>How to build and protect a score</li></ul></div></div><div class="os-av">Profile moves behind the avatar in the top corner</div></div></div></section>';
+
+      /* 07 wireframes */
+      h+=sec('07','Wireframes','Pen and paper <em>before pixels</em>','Four sketches: Home, a bureau detail, Offers and Blogs. Paper is quick and forgiving, so I used it to settle structure before touching colour.');
+      h+='<figure class="os-paper rv">'+im('sketch.webp','Four hand-drawn wireframes: Home, Experian score detail, Offers and Blogs',1561,730)+'</figure>';
+      var wc=[['Offers: a list became a hero','The sketch stacked three offers. The final design leads with one, OneCard, so the decision is clear.'],['Detail: rows learned their status','The sketch had Payments, Limits and Loans as plain rows. The final has Payments, Limits, Age and Enquiries, each with a value and a verdict.'],['Home: insights arrive','The sketch ended at the second bureau card. The final adds Insights for you in the space the graph used to take.']];
+      h+='<div class="sr-grid">'+wc.map(function(o,i){return '<div class="sr-card rv"><span class="ix">PAPER TO PIXELS 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 08 visual design */
+      h+=sec('08','Visual design','A calmer screen, <em>a clearer verdict</em>','Light surfaces, one confident indigo, and a gauge that shows where you sit in the range before you read a digit. Pick a screen and tap the pins.');
+      h+='<div class="os-view rv"><div class="os-phone"><div class="dev"><div class="os-scr" id="os-scr"><img class="on" data-os-i="home" src="'+A('home.webp')+'" alt="OneScore Home screen"><img data-os-i="score" src="'+A('score.webp')+'" alt="OneScore Experian score detail screen" loading="lazy"><img data-os-i="offers" src="'+A('offers.webp')+'" alt="OneScore Offers screen" loading="lazy"><span id="os-pins"></span></div></div></div>';
+      h+='<div class="os-side"><div class="sr-tabs" role="tablist" id="os-tabs" style="margin-top:0">'+Object.keys(OS.scr).map(function(k,i){return '<button role="tab" aria-selected="'+(i==0)+'" data-os-s="'+k+'">'+OS.scr[k].tab+'</button>'}).join('')+'</div><div class="os-pl" id="os-pl"></div></div></div>';
+      h+='<h3 class="sr-h rv" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:72px;max-width:26ch">Position tells the story <em>before the number</em></h3>';
+      h+='<div class="os-gauges rv">'+OS.gauge(850,'Excellent','ok','Experian','The needle sits deep in green. The verdict is clear from across the room.')+OS.gauge(670,'Poor','bad','CIBIL','Same person, a very different reading. The needle shows how far there is to go.')+'</div>';
+      var dc=[['Two bureaus, two cards','The toggle is gone. Each bureau has a name, a gauge, a verdict and its own View summary button.','A number always belongs to a visible source.','Misread scores cost trust, and trust is the product.','Home is longer than a single-score hero, and two numbers can disagree. See the end of this page.'],
+        ['A gauge, not only a number','A needle in a coloured arc shows position in the range, with the number and a word backing it up.','People read where they stand in half a second.','The first glance at the app delivers its main promise.','Gauges are less precise than digits and take space, so colour can never be the only carrier.'],
+        ['Insights replace the graph','An on-time streak and credit age now fill the space the three-month chart used to take.','Data becomes an action and a small reward.','A reason to come back every month, when scores refresh.','The trend line is lost. It belongs on the detail screen, as a sparkline.'],
+        ['Detail is one tap down','Home answers “where do I stand?”. The detail screen answers “why?” with four factors.','Quick checkers finish in one glance. Curious people go one level deeper.','Curiosity turns into time in the app.','One more tap to reach the reasons.'],
+        ['Offers are a place','A dedicated tab with a score-aware headline and a single OneCard hero, with Apply now and Explore.','Nobody meets a sales message before their score.','Leads come from people who chose to look, which is higher intent.','Fewer impressions than a banner on Home. The metric to watch is quality, not volume.'],
+        ['Words and colour, together','Fair, Good and Poor appear as text on tinted cards, and the bell icons are removed.','The verdict stays legible without relying on colour alone.','A wider audience for a free app that depends on reach.','Contrast on the tinted cards still needs a formal audit.']];
+      h+='<div class="os-dec">'+dc.map(function(o,i){return '<div class="sr-card rv"><span class="ix">DECISION 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p><dl><div><dt>For the person</dt><dd>'+o[2]+'</dd></div><div><dt>For the business</dt><dd>'+o[3]+'</dd></div><div><dt class="t">The trade-off</dt><dd>'+o[4]+'</dd></div></dl></div>'}).join('')+'</div></section>';
+
+      /* 09 measure */
+      h+=sec('09','Measuring it','How I would <em>prove it</em>','');
+      var mt=[['Clarity',['Share of sessions that open a bureau summary','Time to the first tap on Home','Fewer “what does this mean?” support questions']],['Navigation',['Spread of visits across Home, Offers and Blogs','How many people reach a second tab in a session']],['Retention',['Return visits around the monthly score refresh','Taps on Insights for you cards']],['Business',['Offers tab visits per active user','Apply now and Explore taps','Application and approval rate by score band']]];
+      h+='<div class="os-metrics">'+mt.map(function(m,i){return '<div class="sr-card rv"><span class="ix">0'+(i+1)+' · '+m[0].toUpperCase()+'</span><ul>'+m[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'<div class="sr-card guard rv"><span class="ix">GUARDRAIL</span><ul><li>Complaints about unwanted calls and messages stay flat. The “no spam” promise is the thing this redesign must not spend.</li></ul></div></div>';
+      h+='<p class="sr-note rv">This is a concept redesign, so there are no live numbers here. This is how I would prove it, and what I would watch so that growth in leads never comes at the cost of trust.</p></section>';
+
+      /* 10 revisit */
+      h+=sec('10','Looking back','Where I would <em>push next</em>','');
+      var rv2=[['Two bureaus, two verdicts','The mock shows Experian at 850, Excellent, beside CIBIL at 670, Poor. Bureaus use their own models and receive lender data at different times, so gaps like this are normal, but nothing on Home explains it. Next: a one-line “why do my scores differ?” note.'],['Bring the trend back, smaller','Progress is the most motivating thing a score app can show. A sparkline on the detail screen, filling one point a month, restores it without cluttering Home.'],['Audit contrast and states','Check contrast on the tinted factor cards, then design the empty, loading and error states and the first-run consent for PAN.'],['Offers for people who will not qualify','A premium card is the wrong thing to show someone with a low score. For them the Offers tab should become a “build your score” path, which keeps the promise and protects the lead quality.']];
+      h+='<div class="sr-dec">'+rv2.map(function(o,i){return '<div class="sr-card rv"><span class="ix">NEXT 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 11 mine */
+      h+=sec('11','My part','From audit to <em>final UI</em>','');
+      var ow=[['App audit','Feature list, UX flaws, areas for improvement'],['Market research','Three apps, four shared patterns'],['Strategy','User and business goals tied to every decision'],['Information architecture','Data mapping and the move from one scroll to three tabs'],['Wireframes','Four hand-drawn screens'],['Visual design','Home, Score detail and Offers screens in Adobe XD']];
+      h+='<div class="sr-own">'+ow.map(function(o,i){return '<div class="rv"><b>0'+(i+1)+'</b><div>'+o[0]+'<span>'+o[1]+'</span></div></div>'}).join('')+'</div></section>';
+      return h;
+    },
+    pins:function(k){
+      var s=OS.scr[k],box=$('#os-pins'),pl=$('#os-pl');if(!box||!pl)return;
+      box.innerHTML=s.pins.map(function(p,i){return '<button class="os-pin" style="left:'+p[0]+'%;top:'+p[1]+'%" data-os-pn="'+i+'" aria-label="'+p[2]+'">'+(i+1)+'</button>'}).join('');
+      pl.innerHTML=s.pins.map(function(p,i){return '<button data-os-pn="'+i+'"><b>'+(i+1)+'</b><span>'+p[2]+'</span><em>'+p[3]+'</em></button>'}).join('');
+      OS.pick(0);
+    },
+    pick:function(n){$$('#os-pl button').forEach(function(b,i){b.classList.toggle('on',i===n)});$$('#os-pins .os-pin').forEach(function(b,i){b.classList.toggle('on',i===n)})},
+    show:function(k){
+      $$('#os-tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.osS===k)});
+      $$('#os-scr img').forEach(function(i){i.classList.toggle('on',i.dataset.osI===k)});
+      OS.pins(k);
+    },
+    mount:function(){SR.mount();OS.pins('home')}
+  };
+  (function(){
+    var rt=document.getElementById('case-root');if(!rt)return;
+    rt.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('[data-os-s]');
+      if(t){OS.show(t.dataset.osS);return}
+      var p=e.target.closest&&e.target.closest('[data-os-pn]');
+      if(p){OS.pick(+p.dataset.osPn);return}
+      var f=e.target.closest&&e.target.closest('[data-os-f]');
+      if(f){var n=f.dataset.osF;$$('#case-root .os-pin[data-os-f]').forEach(function(x){x.classList.toggle('on',x===f)});$$('#case-root .os-flaw').forEach(function(x){var on=x.dataset.osFl===n;x.classList.toggle('on',on);if(on)x.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})})}
+    });
+  })();
   (function(){
     var rt=document.getElementById('case-root');if(!rt)return;
     rt.addEventListener('click',function(e){
