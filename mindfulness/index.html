@@ -360,7 +360,6 @@ a.proj-head{display:grid}
 /* ===== Sarathi case study ===== */
 .sr-hero{margin-top:28px}
 .sr-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.sr-eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
 .sr-stage{position:relative;margin-top:56px;border-radius:28px;overflow:hidden;border:1px solid var(--line);height:clamp(400px,50vw,620px);background:
  radial-gradient(60% 70% at 50% 30%,rgba(183,148,255,.34),transparent 70%),
  radial-gradient(40% 50% at 12% 90%,rgba(90,70,200,.35),transparent 70%),
@@ -1074,7 +1073,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
-    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'" data-peek="'+esc(nx.hue)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
+    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
     var h='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
     h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:28px">'+esc(pr.title)+'</h1>';
     h+='<p class="lede" style="margin-top:24px;max-width:56ch">'+esc(pr.summary)+'</p>';
@@ -1084,7 +1083,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       var shots='';if(sc.shots){shots='<div class="shots">';for(var k=0;k<sc.shots;k++)shots+='<div class="ph h-'+['i','b','t','s','p'][(i+k)%5]+'" style="--h:'+esc((+pr.hue+40*k)%360)+'" data-label="Screen · replace"></div>';shots+='</div>'}
       h+='<div class="cs"><h3>'+sc.h+'</h3><div class="cs-body">'+sc.p.map(function(t){return '<p class="'+(pr.todo?'todo':'')+'">'+esc(t)+'</p>'}).join('')+shots+'</div></div>';
     });
-    if(projects.length>1)h+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'" data-peek="'+esc(nx.hue)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';
+    if(projects.length>1)h+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';
     $('#case-root').innerHTML=h;
   }
   /* ===== Sarathi case study (rich page) ===== */
@@ -1150,13 +1149,11 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<p class="sr-p rv">The hospital is a chain of handoffs. I mapped each role separately, then laid them side by side to find where the chain breaks.</p>';
       h+='<div class="sr-tabs rv" role="tablist" id="sr-ptabs">'+Object.keys(SR.people).map(function(k,i){return '<button role="tab" aria-selected="'+(i==0)+'" data-sr-p="'+k+'">'+SR.people[k].tab+'</button>'}).join('')+'</div>';
       h+='<div id="sr-pbody">'+SR.persona('patient')+'</div>';
-      h+='<h3 class="sr-h rv" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:72px;max-width:26ch">Five challenges sat underneath all of it</h3>';
-      var ch=[['Queue congestion and peak overload','Bottlenecks at peak hours mean long waits and crowded waiting areas.'],['Zero visibility for patients','No real-time view of queue status, wait time or next step.'],['Paper-based data fragmentation','Lost records, inconsistent notes and no central patient history.'],['High dependency on people','Every step needs staff, so every step can become a bottleneck.'],['No end-to-end continuity','No seamless handoff between departments.']];
-      h+='<div class="sr-grid">'+ch.map(function(o,i){return '<div class="sr-card rv"><span class="ix">0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'<div class="sr-card rv" style="background:rgba(183,148,255,.1);border-color:var(--accent)"><span class="ix">THE BRIEF</span><h4>Digitise the whole journey</h4><p>These five problems made the case for one connected digital system, not another form.</p></div></div></section>';
+      h+='<div class="sr-grid" style="grid-template-columns:1fr;margin-top:56px"><div class="sr-card rv" style="background:rgba(183,148,255,.1);border-color:var(--accent)"><span class="ix">THE BRIEF</span><h4>Digitise the whole journey</h4><p>Six problems made the case for one connected digital system, not another form.</p></div></div></section>';
 
       /* 05 solution */
       h+='<section class="sr-sec"><div class="sr-k rv"><b>05</b>The solution</div><h2 class="sr-h rv">Three layers on <em>one shared record</em></h2>';
-      h+='<p class="sr-p rv">Six opportunity areas came out of the research: digital registration and token, smart OPD allocation, real-time queue tracking, guided navigation, a doctor dashboard with patient history, and digital prescriptions with follow-ups. I grouped them into three layers, one for each role.</p>';
+      h+='<p class="sr-p rv">Six opportunity areas came out of the research. I grouped them into three layers, one for each role.</p>';
       var ly=[['Layer 1','Patient',['Easy registration','Live queue visibility','Guided navigation']],['Layer 2','Admin',['Digital case paper','Automated OPD assignment']],['Layer 3','Doctor',['Structured patient data','Faster diagnosis support']]];
       h+='<div class="sr-arch">'+ly.map(function(l){return '<div class="sr-layer rv"><span class="ix">'+l[0]+'</span><h4>'+l[1]+'</h4><ul>'+l[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="sr-bus rv">Sarathi · one record across every role</div></section>';
 
@@ -1167,7 +1164,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<div class="sr-rail" tabindex="0" aria-label="Patient flow screens">'+pf.map(function(s,i){return '<figure>'+D(s[0]+'.webp','Sarathi '+s[1]+' screen')+'<figcaption><b>0'+(i+1)+' · '+s[1]+'</b>'+s[3]+'</figcaption></figure>'}).join('')+'</div>';
       h+='<div style="height:56px"></div>';
       h+='<div class="sr-duo rv"><figure>'+D('doctor-home.webp','Sarathi doctor home screen')+'<figcaption><b>Doctor</b>View and manage patient appointments with voice commands, with details at hand.</figcaption></figure><figure>'+D('admin-home.webp','Sarathi admin home screen')+'<figcaption><b>Admin</b>Book appointments on a patient’s behalf, manage queues, record details quickly.</figcaption></figure><div class="tx"><div class="sr-k"><b>Roles</b></div><h3 class="sr-h" style="font-size:clamp(1.6rem,3vw,2.4rem)">The home screen follows the <em>role</em></h3><p>Same visual language, different first actions. The doctor starts from appointments; the admin starts from managing and booking on a patient\u2019s behalf.</p></div></div>';
-      var dc=[['Voice first, never voice only','Tap to speak is the main path. Manual booking is one tap below it, so nobody is stranded when speaking is not an option.'],['Two big actions per role','Each home screen offers two large, well-labelled actions. Fewer choices, fewer wrong turns.'],['Two ways in','Mobile number or Aadhaar. People use the identity they have on hand.'],['Large type, soft surfaces','Big touch targets, generous spacing and one idea per screen, for tired people on small phones.']];
+      var dc=[['Voice first, never voice only','Tap to speak is the main path. Manual booking is one tap below it, so nobody is stranded when speaking is not an option.'],['Large type, soft surfaces','Big touch targets, generous spacing and one idea per screen, for tired people on small phones.']];
       h+='<div class="sr-dec">'+dc.map(function(o,i){return '<div class="sr-card rv"><span class="ix">DECISION 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
 
       /* 07 impact */
@@ -1176,10 +1173,6 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       h+='<div class="sr-imp">'+im.map(function(o){return '<div class="sr-card rv"><div class="big"><span class="sr-num" data-to="'+o[0]+'" data-suf="'+o[1]+'" style="font-size:inherit">0</span></div><h4 style="margin-top:12px">'+o[2]+'</h4><p>'+o[3]+'</p></div>'}).join('')+'</div>';
       h+='<p class="sr-note rv">These are the targets defined in the research phase, not measured results. Pilot numbers will replace them as they come in.</p></section>';
 
-      /* 08 owned */
-      h+='<section class="sr-sec"><div class="sr-k rv"><b>08</b>My part</div><h2 class="sr-h rv">End to end, <em>one designer</em></h2>';
-      var ow=[['Research','Hospital visit, observation, interviews'],['Synthesis','Personas, journey maps, core challenges'],['Strategy','Opportunity areas and the 3-layer architecture'],['Interface','Six design iterations, V1 to V6'],['Bilingual UX','Full English and Marathi workflows'],['Handoff and deployment','Specs, review and release with the team']];
-      h+='<div class="sr-own">'+ow.map(function(o,i){return '<div class="rv"><b>0'+(i+1)+'</b><div>'+o[0]+'<span>'+o[1]+'</span></div></div>'}).join('')+'</div></section>';
       return h;
     },
     mount:function(){
