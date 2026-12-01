@@ -498,6 +498,51 @@ a.proj-head{display:grid}
  .sr-tabs{display:flex;overflow-x:auto}
 }
 @media (prefers-reduced-motion:reduce){.mk,.mk3{animation:none!important}}
+/* ===== Athena case study ===== */
+.at-stage{background:radial-gradient(60% 70% at 50% 25%,rgba(0,122,180,.34),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(5,157,81,.18),transparent 70%),radial-gradient(40% 50% at 92% 85%,rgba(222,165,8,.14),transparent 70%),rgba(127,120,170,.07)}
+.at-scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 30%}
+.at-c{position:absolute;border-radius:10px;overflow:hidden;background:#1f3138;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 80px -34px rgba(0,0,0,.75);transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.at-c img{display:block;width:100%;height:auto}
+.at-c2{left:22%;width:56%;top:15%;z-index:2;transform:rotateX(calc(4deg + var(--my,0)*-6deg)) rotateY(calc(var(--mx,0)*-8deg));animation:srfloat2 8s ease-in-out infinite}
+.at-c1{left:1%;width:42%;top:30%;transform:translateZ(-90px) rotateX(3deg) rotateY(calc(26deg + var(--mx,0)*10deg));animation:srfloat 7s ease-in-out infinite}
+.at-c3{right:1%;width:42%;top:36%;transform:translateZ(-90px) rotateX(3deg) rotateY(calc(-26deg + var(--mx,0)*10deg));animation:srfloat 7s ease-in-out -3.5s infinite}
+.at-v{margin-top:36px}
+.at-tabs{margin-top:0;max-width:100%}
+.at-win{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;background:#1f3138;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(0,0,0,.6)}
+.at-scr{position:relative;width:100%;aspect-ratio:1440/1074}
+.at-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.at-scr img.on{opacity:1}
+.at-scr .os-pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:.66rem;border-width:1.5px}
+.at-cap{margin-top:14px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.at-pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.at-it{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;align-content:start;text-align:left;font:inherit;color:inherit;padding:16px 16px 18px;border-radius:14px;border:1px solid var(--line);background:none;transition:border-color .3s,background .3s}
+button.at-it{cursor:pointer}
+.at-it:hover,.at-it.on{border-color:var(--accent);background:rgba(183,148,255,.08)}
+.at-it b{grid-row:1/3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#0b0c14;font-size:.7rem;font-weight:600}
+.at-it b.d{width:8px;height:8px;margin:8px 0 0 8px;background:var(--accent)}
+.at-it span{font-size:.95rem;font-weight:500;line-height:1.3;padding-top:2px}
+.at-it em{font-style:normal;font-size:.86rem;color:var(--mute);line-height:1.5}
+.at-fig{margin:0}
+.at-fig .im{display:block;border-radius:12px;overflow:hidden;background:#1f3138;box-shadow:0 0 0 1px var(--line),0 34px 60px -38px rgba(0,0,0,.6)}
+.at-fig img{display:block;width:100%;height:auto}
+.at-fig figcaption{margin-top:14px;font-size:.88rem;color:var(--mute)}
+.at-fig figcaption b{display:block;color:var(--ink);font-weight:500;font-size:.98rem;margin-bottom:2px}
+.at-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:40px;align-items:start}
+.at-sw{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:40px}
+.at-sw>div{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.at-sw i{display:block;height:88px}
+.at-sw span{display:block;padding:10px 12px 12px;font-size:.72rem;color:var(--mute);line-height:1.4}
+.at-sw b{display:block;color:var(--ink);font-weight:500;font-size:.88rem}
+.pt-wide .pt-dev{width:60%;aspect-ratio:1440/1074;border-radius:8px}
+.pt-wide .pt-d1{left:6%;top:12%}.pt-wide .pt-d2{right:6%;top:38%}
+@media (max-width:900px){
+ .at-pl{grid-template-columns:1fr 1fr}.at-sw{grid-template-columns:repeat(4,1fr)}
+ .at-c2{left:12%;width:76%;top:12%}.at-c1{left:-16%;width:52%;top:34%}.at-c3{right:-16%;width:52%;top:40%}
+ .at-duo{grid-template-columns:1fr}
+ .sr-grid[style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+}
+@media (max-width:560px){.at-pl{grid-template-columns:1fr}.at-sw{grid-template-columns:repeat(2,1fr)}.sr-grid[style*="repeat(4"]{grid-template-columns:1fr!important}}
+@media (prefers-reduced-motion:reduce){.at-c{animation:none!important}}
 /* ===== OneScore case study ===== */
 .os-stage{background:
  radial-gradient(60% 70% at 50% 28%,rgba(92,108,255,.42),transparent 70%),
@@ -1025,6 +1070,26 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
    "offers.webp"
   ],
   "sections": []
+ },
+ {
+  "slug": "athena",
+  "title": "Athena",
+  "kind": "Enterprise · Supply chain",
+  "custom": "athena",
+  "dir": "athena",
+  "wide": true,
+  "hue": 196,
+  "summary": "A control tower for supply chain planners. It finds a disruption before it lands, prices it, lets the planner simulate a fix, gathers approvals and carries it out. Home, exception detail, simulation, collaboration and automation for an enterprise web product.",
+  "role": "Product designer, UX and UI",
+  "team": "",
+  "timeline": "",
+  "tools": "",
+  "todo": false,
+  "thumb": [
+   "home-urgency.webp",
+   "rec-collab.webp"
+  ],
+  "sections": []
  }
 ]
 </script>
@@ -1067,12 +1132,12 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     el.className='ptiles';
     el.innerHTML=projects.map(function(pr,i){
       var th=(pr.thumb||[]).map(function(f,k){return '<span class="pt-dev pt-d'+(k+1)+'"><img src="'+(pathMode?'/':'')+'assets/'+esc(pr.dir||'sarathi')+'/'+esc(f)+'" alt="" loading="lazy" decoding="async"></span>'}).join('');
-      return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img" style="--h:'+esc(pr.hue)+'">'+th+'<span class="pt-ar">'+ARW+'</span></span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(pr.kind)+'</span></a>';
+      return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img'+(pr.wide?' pt-wide':'')+'" style="--h:'+esc(pr.hue)+'">'+th+'<span class="pt-ar">'+ARW+'</span></span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(pr.kind)+'</span></a>';
     }).join('');
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
-    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
+    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:pr.custom==='athena'?AT:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
     var h='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
     h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:28px">'+esc(pr.title)+'</h1>';
     h+='<p class="lede" style="margin-top:24px;max-width:56ch">'+esc(pr.summary)+'</p>';
@@ -1325,6 +1390,200 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     },
     mount:function(){SR.mount();OS.pins('home')}
   };
+  /* ===== Athena case study (enterprise) ===== */
+  var AT={
+    A:function(p){return (pathMode?'/':'')+'assets/athena/'+p},
+    D:{
+      home:[
+        {t:'Urgency Meter',f:'home-urgency.webp',h:1074,alt:'Athena home screen with KPI impact, the Urgency Meter bubble chart, Needs Action cards, decisions and fill rate',cap:'Week view, clustered · compare to last day, week or year',pins:[
+          [62,10,'The system speaks first','“5 decisions automatically, 4 actions pending approvals.” One sentence tells the planner what was handled and what is hers.'],
+          [50,16.4,'KPIs with a verdict','On-time performance, revenue, margin, utilisation and stockouts, each with its change against the chosen period and a red, amber or green base.'],
+          [19,41,'Exceptions as bubbles','Left to right is when it bites. Height is revenue at stake. Size is customers hit. Colour is urgency.'],
+          [21,30,'A horizon she controls','A slider sets how far ahead to look, up to 60 days. Cluster groups neighbours so a crowded week stays readable.'],
+          [14,79,'Needs action, then monitoring','Each card names the exception, the cause in amber and one button. Action items say Go ahead. Monitoring items say Follow up.'],
+          [89,37,'The system’s track record','Manual and automated decisions by month, with the fill rate gauge below it.']]},
+        {t:'Cluster hover',f:'home-hover.webp',h:1074,alt:'Athena Urgency Meter with a hover tooltip over a cluster of exceptions',cap:'Hover a cluster to see who is behind it',notes:[
+          ['Who is in the bubble','The tooltip names the customers and the country: Walmart, K-Mart, Carrefour and Kaufland, all in Germany.'],
+          ['The list answers back','The matching exception in Needs Action is outlined and the others dim, so the chart and the list read as one thing.'],
+          ['One click to act','Go ahead opens the exception. There is no separate screen to find it on.']]},
+        {t:'Single exceptions',f:'home-scatter.webp',h:1074,alt:'Athena Urgency Meter with clustering switched off, one dot per exception',cap:'Cluster off · one dot per exception',notes:[
+          ['Dots instead of bubbles','With Cluster off every exception is a dot, labelled by customer and place when she points at it.'],
+          ['The same axes, the same colours','Switching view never changes what position or colour means, so nothing has to be relearned.'],
+          ['Where to look first','High and to the left is costly and soon. Red and high is where the day starts.']]},
+        {t:'Last year',f:'home-year.webp',h:1074,alt:'Athena home screen compared to last year with panels collapsed',cap:'Compare to last year · panels folded',notes:[
+          ['One switch re-bases everything','Last Day, Last Week and Last Year change every KPI and its arrow together.'],
+          ['Panels fold away','Urgency Meter and Analytics collapse to a single header with a plus, so the page keeps whatever she wants in view.'],
+          ['Work stays in reach','Needs action and needs monitoring remain on screen while the comparison changes above them.']]}
+      ],
+      flow:[
+        {t:'Understand',f:'detail-before.webp',h:1024,alt:'Athena exception detail before simulation showing the business problem, impacted products and customers, and levers',cap:'Exception detail · before simulation',pins:[
+          [71.5,19.2,'The problem in a sentence','Stock-out predicted for four products in Germany, with quantities, cause and $100,000 of revenue at risk, in two lines.'],
+          [27,43,'Optimal against simulated','Two rings, freight cost and opportunity cost, compare the system’s best answer with whatever she tries.'],
+          [51,51,'Which products','Stock impact per product, optimal beside simulated, so a fix that helps one and hurts another shows here.'],
+          [42,83,'Which customers','Walmart, Carrefour, Kaufland and K-Mart, each with revenue impact and margin. She sees who is waiting, not just what is short.'],
+          [83,42,'The levers','Each lever is a slider with the system’s suggested value marked by an amber triangle. Cost updates as she drags.'],
+          [33,94,'Two honest exits','Dismiss and Let’s do this sit side by side. Neither is hidden and neither is the default.']]},
+        {t:'Explain',f:'causes.webp',h:1024,alt:'Athena history analytics showing root causes of delays and the shipment timeline',cap:'History analytics · why it happened',pins:[
+          [18,27,'Two questions, two tabs','What were the root causes? and How did we solve this in the past? Explanation first, then precedent.'],
+          [31,41,'Causes as shares','Source delay 20%, transport delay 30%, transport breakdown 30%, weather 10%, political issues 10%, each with its average delay in days.'],
+          [35,74,'History in one chart','Occurrences as red bars over sales and production lines, switchable between days, weeks, months and year.'],
+          [83,59,'Where the delay entered','A timeline from the Warsaw factory through Berlin to Hamburg DC marks each delay in amber, with the reason one level down.']]},
+        {t:'Recommend',f:'rec-full.webp',h:1074,alt:'Athena recommended resolution with a chain of three steps and a full-authority execute button',cap:'Recommended resolution · full authority',pins:[
+          [54,25,'The problem in plain words','“Stock out in Central US DC predicted for process cheese ahead of Quarter End.” The cause and the money follow in the next line.'],
+          [26,37,'Four numbers, no more','Revenue impact $270,000, stock impact 1,000, stock outs 40 and cost to serve $28,000.'],
+          [54,62,'A solution made of steps','Swap 600 units to an alternate line, outsource 200 to a local subcontractor, short 200 units of sales. Each step carries its cost.'],
+          [33,79,'Authority, stated','“You have full authority over the decisions.” She does not have to wonder whether she may act.'],
+          [30,88,'The prize in green','This will secure $216,000 in lost revenue. The benefit is the biggest number on the screen, set against $28,000 to serve.'],
+          [62,88.5,'Execute or dismiss','Execute now carries it out. Dismiss asks why.']]},
+        {t:'Align',f:'rec-collab.webp',h:1074,alt:'Athena recommended resolution needing approval, with a collaborators panel',cap:'Recommended resolution · needs approval',pins:[
+          [12.5,41,'The same four numbers','Revenue impact $612,834, stock impact 2,000, stock outs 50 and cost to serve $41,000. The shape never changes between cases.'],
+          [30,65,'A chain she can read aloud','Substitute 800 units with a premium model, transfer 800 units from Sweden DC, expedite a purchase of 400 units.'],
+          [35,80,'Approvers named in the sentence','David Werner, Account Manager in Munich. Lota Lindgren, DC Manager in Stockholm. Emily Nash from Procurement. Role and place tell her what each is agreeing to.'],
+          [87,24,'Approvals, live','Each approver has a yes and a no. A tick appears as the answer comes in.'],
+          [87,59,'Four channels, one panel','Call, video, chat or email from the same panel, with the thread kept beside the numbers it is about.'],
+          [87,91,'Decide and act in one place','Execute Now sits under the conversation, so the agreement and the action share a screen.']]},
+        {t:'Try it',f:'detail-after.webp',h:1024,alt:'Athena exception detail after a simulation with lever sliders and updated costs',cap:'Exception detail · after simulation',pins:[
+          [83,42,'Drag a lever','Each lever shows its own live cost: 1,500 units from France costs $18,000 and 300 units from Sweden costs $3,000.'],
+          [27,43,'The rings answer back','Optimal and simulated freight cost are both $25,000, and opportunity cost $5,000, so the plan costs nothing extra against the optimum.'],
+          [51,51,'Products side by side','Optimal and simulated stock overlap almost exactly, so she can see the plan covers all four products.'],
+          [90.6,94,'Simulate Now','Nothing leaves the screen until she chooses. Add more brings in another lever.']]},
+        {t:'Go deeper',f:'sim-3.webp',h:1317,alt:'Athena simulation workspace with KPI comparison, editable plan grid and demand and capacity charts',cap:'Simulation workspace',pins:[
+          [11.8,24.3,'Impacted KPIs, side by side','Revenue impact, stockouts, stock lows, on-time performance and margin as stacked marks for the base, system, alternate and subcontract plans.'],
+          [50,34.8,'One tab per way to solve it','Optimal Solution, Substitute Stock, Transfer Stock. Each starts with the plan in a sentence and its price.'],
+          [34,39.5,'The plan in a sentence','“Transfer 1200 units from Sweden DC and expedite purchase for 800 units. This will cost $75,000.”'],
+          [60,59.5,'Changes, not just values','Edited cells show the old value struck through beside the new one in a green outline, across eight days.'],
+          [26,76,'Two worries, two charts','Demand satisfaction asks whether customers are served. Capacity against load asks whether the network can carry it.'],
+          [90.3,80,'Zoom the horizon','A vertical slider from 0 to 60 days changes the window of both charts, so near and far read from one view.'],
+          [44.4,94.7,'The same exits','Let’s do this and Dismiss repeat from the detail page. The decision does not change shape.']]},
+        {t:'Execute',f:'rec-confirm.webp',h:1074,alt:'Athena confirmation dialog listing the orders the system will raise',cap:'Confirmation · what the system will do',notes:[
+          ['Say what will happen','“Production Order BOM will be modified to use Substitute Board Control.” Plain sentences, not system codes.'],
+          ['One line per order','Stock transfer, expedited purchase and production change each get a line, so she can match the plan to what was raised.'],
+          ['Over the work, not instead of it','The dialog sits over the dimmed page, so she can still see what she just did and to what.']]},
+        {t:'Dismiss',f:'rec-dismiss.webp',h:1074,alt:'Athena dismiss dialog asking for a reason with a Show me another option button',cap:'Dismiss · a reason, then another option',notes:[
+          ['Three reasons and a free line','Cost of resolution is too high, resolution cannot be executed, the impact is not significant, and Tell me more.'],
+          ['A refusal, not an error','The dialog has a red top edge and a red cross, so it reads as a decision to say no rather than something that broke.'],
+          ['Show me another option','The primary button asks for the next-best plan, so a refusal never ends the conversation.']]}
+      ]
+    },
+    viewer:function(id){
+      var it=AT.D[id];
+      var tabs=it.map(function(x,i){return '<button role="tab" aria-selected="'+(i==0)+'" data-at-t="'+i+'">'+x.t+'</button>'}).join('');
+      var imgs=it.map(function(x,i){return '<img'+(i==0?' class="on"':' loading="lazy"')+' data-at-i="'+i+'" src="'+AT.A(x.f)+'" alt="'+x.alt+'" width="1440" height="'+x.h+'">'}).join('');
+      return '<div class="at-v rv" data-at-id="'+id+'"><div class="sr-tabs at-tabs" role="tablist">'+tabs+'</div><div class="at-win"><div class="at-scr" style="aspect-ratio:1440/'+it[0].h+'">'+imgs+'<span class="at-pins"></span></div></div><p class="at-cap"></p><div class="at-pl"></div></div>';
+    },
+    show:function(v,i){
+      var it=AT.D[v.dataset.atId][i],pins=it.pins||[],has=pins.length>0;
+      $$('.at-tabs button',v).forEach(function(b,k){b.setAttribute('aria-selected',k===i)});
+      $$('.at-scr img',v).forEach(function(m,k){m.classList.toggle('on',k===i)});
+      $('.at-scr',v).style.aspectRatio='1440/'+it.h;
+      $('.at-pins',v).innerHTML=pins.map(function(p,k){return '<button class="os-pin" style="left:'+p[0]+'%;top:'+p[1]+'%" data-at-p="'+k+'" aria-label="'+p[2]+'">'+(k+1)+'</button>'}).join('');
+      var list=has?pins:it.notes;
+      $('.at-pl',v).innerHTML=list.map(function(p,k){
+        var t=has?p[2]:p[0],d=has?p[3]:p[1];
+        return (has?'<button class="at-it" data-at-p="'+k+'"><b>'+(k+1)+'</b>':'<div class="at-it"><b class="d"></b>')+'<span>'+t+'</span><em>'+d+'</em>'+(has?'</button>':'</div>');
+      }).join('');
+      $('.at-cap',v).textContent=it.cap;
+      if(has)AT.pick(v,0);
+    },
+    pick:function(v,k){
+      $$('.at-it',v).forEach(function(b,i){b.classList.toggle('on',i===k)});
+      $$('.at-pins .os-pin',v).forEach(function(b,i){b.classList.toggle('on',i===k)});
+    },
+    fig:function(f,alt,b,t,h){return '<figure class="at-fig rv"><span class="im"><img src="'+AT.A(f)+'" alt="'+alt+'" loading="lazy" decoding="async" width="1440" height="'+(h||1074)+'"></span><figcaption><b>'+b+'</b>'+t+'</figcaption></figure>'},
+    html:function(pr){
+      var A=AT.A,h='';
+      function sec(n,k,t,p){return '<section class="sr-sec"><div class="sr-k rv"><b>'+n+'</b>'+k+'</div><h2 class="sr-h rv">'+t+'</h2>'+(p?'<p class="sr-p rv">'+p+'</p>':'')}
+      h+='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
+      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Enterprise · Supply chain</span>';
+      h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:22px">Athena</h1>';
+      h+='<p class="lede" style="margin-top:24px;max-width:60ch">A control tower for supply chain planners. It finds a disruption before it lands, puts a price on it, lets the planner try a fix and carries the fix out. I designed the path from alert to decision.</p></div>';
+      h+='<div class="sr-stage at-stage" id="sr-stage"><span class="tag">Exceptions · Decisions · Execution</span><div class="at-scene"><div class="at-c at-c1"><img src="'+A('sim-3.webp')+'" alt="Athena simulation workspace" decoding="async"></div><div class="at-c at-c3"><img src="'+A('rec-collab.webp')+'" alt="Athena recommended resolution with collaborators" decoding="async"></div><div class="at-c at-c2"><img src="'+A('home-urgency.webp')+'" alt="Athena home screen with the Urgency Meter" decoding="async"></div></div></div>';
+      h+='<div class="cmeta"><div><small>Role</small><span>Product designer, UX and UI</span></div><div><small>Platform</small><span>Enterprise web application</span></div><div><small>Users</small><span>Planners and their approvers</span></div><div><small>Focus</small><span>From exception to decision</span></div></div>';
+
+      /* 01 problem */
+      h+=sec('01','The problem','Disruptions are easy to see. <em>Decisions</em> are hard.','Supply chains break all the time. A container misses its slot, a line goes down, a large customer doubles an order. The planner in the middle has to answer three questions quickly: what does this cost, what can I do about it, and who has to agree. In most tools those answers live in different places, so the work is gathering, not deciding. Athena starts at the other end, with the decision.');
+      h+='<blockquote class="os-quote rv">Turn every supply chain exception into a decision a planner can make, defend and carry out from one screen.<small>The brief</small></blockquote>';
+      var pb=[['Alerts without prices','A list of exceptions does not say which one matters. Revenue at risk and customers affected do. Without them, order defaults to whoever shouted last.'],['Fixes without trade-offs','A single suggested fix hides the alternatives. A planner has to see cost, time and who is affected before she can defend a choice.'],['Approvals out of band','Agreement happens in email and calls, away from the numbers it is about. The decision loses its context on the way to a yes.']];
+      h+='<div class="sr-grid">'+pb.map(function(o,i){return '<div class="sr-card rv"><span class="ix">0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 02 people */
+      h+=sec('02','The people','One planner, <em>and the people she needs</em>','The product is built around Paula, a supply chain planner who owns exceptions across plants, distribution centres and customers. She rarely decides alone. The people she needs a yes from appear in the product by name, role and place.');
+      h+='<div class="sr-persona rv"><div class="sr-id"><div class="sr-av">P</div><h4>Paula</h4><div class="sub">Supply chain planner</div><dl><div><dt>Owns</dt><dd>Exceptions across plants, DCs and customers</dd></div><div><dt>Works with</dt><dd>Account managers, DC managers, procurement</dd></div><div><dt>Starts the day asking</dt><dd>What do I deal with first?</dd></div></dl></div>';
+      h+='<div class="sr-gp"><ul><h5>She needs to</h5><li>See what is about to go wrong, in order of consequence</li><li>Know the cost of each fix before she picks one</li><li>Try an option without committing to it</li><li>Get the right people to agree without chasing them</li><li>Let routine calls run themselves, and be able to check them</li></ul><ul class="pain"><h5>What gets in the way</h5><li>Many signals, no ranking</li><li>Costs that appear after the decision</li><li>Approvers who sit in other cities and time zones</li><li>No trail for decisions made by the system</li><li>Repeating the same refusal to a tool that never learns</li></ul></div></div>';
+      var pp=[['David Werner','Account Manager, Munich','Agrees to trade-offs that touch a customer, such as a premium substitute.'],['Lota Lindgren','DC Manager, Stockholm','Agrees to stock leaving her distribution centre.'],['Emily Nash','Procurement','Agrees to expedited purchases and the cost that comes with them.']];
+      h+='<div class="sr-grid" style="margin-top:14px">'+pp.map(function(o){return '<div class="sr-card rv"><span class="ix">APPROVER</span><h4>'+o[0]+'</h4><p style="color:var(--ink);font-size:.86rem;margin-top:4px">'+o[1]+'</p><p>'+o[2]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 03 principles */
+      h+=sec('03','Principles','Six rules the <em>product follows</em>','');
+      var pr6=[['Decisions before dashboards','The home screen opens with a sentence: how many decisions were made for her and how many need her.'],['Every number carries money','Revenue at risk and cost to serve sit beside every exception, so order follows consequence.'],['Show the alternatives','A recommendation is a chain of steps with prices, not a black box, and she can simulate before she commits.'],['Authority decides the buttons','With authority she can execute. Without it, the same screen turns into a request for approval.'],['Collaborate where the numbers are','Approvers, chat, voice, video and email live beside the plan, not in another tool.'],['Learn from a no','A dismissal asks why, offers another option at once and gives the next recommendation something to learn from.']];
+      h+='<div class="sr-grid">'+pr6.map(function(o,i){return '<div class="sr-card rv"><span class="ix">0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 04 control tower */
+      h+=sec('04','The control tower','Open with <em>what needs her</em>','The home screen answers one question: what should I do first? A sentence reports the system’s own work. A strip of KPIs sets the weather. The Urgency Meter ranks every open exception by when it bites and what it costs, and below it the work is split into needs action and needs monitoring. Tap the numbered dots to see why each part is there.');
+      h+=AT.viewer('home');
+      h+='<h3 class="sr-h rv" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:72px;max-width:26ch">The Urgency Meter, <em>read in one glance</em></h3>';
+      var um=[['Across','When it bites','Dates run left to right across the next week, within a horizon she can stretch to 60 days.'],['Up','How much is at stake','Height is revenue impact. A dropdown lets her swap the measure.'],['Size','Who is hit','Bubble size is the number of customers impacted, also switchable.'],['Colour','How urgent','Red, amber and green carry urgency. The label and the position carry it too, so colour is never alone.']];
+      h+='<div class="sr-grid" style="grid-template-columns:repeat(4,1fr)">'+um.map(function(o,i){return '<div class="sr-card rv"><span class="ix">'+o[0].toUpperCase()+'</span><h4>'+o[1]+'</h4><p>'+o[2]+'</p></div>'}).join('')+'</div></section>';
+
+      /* 05 two ways in */
+      h+=sec('05','Two ways in','I tested <em>two homes</em>','I put two layouts side by side before choosing. One leads with cards and a chart. The other leads with a ranked table. They suit different habits, and the choice shaped everything below the home screen.');
+      h+='<div class="at-duo" style="grid-template-columns:1fr">'+AT.fig('choose.webp','Two home screen options shown side by side','A and B on one board','Choosing a workflow: a card and chart view on the left, a ranked table on the right.',1024)+'</div>';
+      var ab=[['A · Cards and the Urgency Meter','The chart shows the shape of the week, cards say what to do, and one button per card opens the exception.','A planner who wants to be told where to look.','It uses more space and shows fewer exceptions at once.'],['B · A ranked table','Exception, resolution, urgency, revenue impact, stock impact, customers impacted and cost in one row, with assign, reject and approve at the end.','A planner who already knows her queue and wants to clear it fast.','It asks her to read before it tells her what matters.']];
+      h+='<div class="os-dec">'+ab.map(function(o){return '<div class="sr-card rv"><span class="ix">OPTION</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p><dl><div><dt>Suits</dt><dd>'+o[2]+'</dd></div><div><dt class="t">The trade-off</dt><dd>'+o[3]+'</dd></div></dl></div>'}).join('')+'</div>';
+      h+='<div class="at-duo">'+AT.fig('alt-table.webp','Athena alternate home with a scatter chart above a ranked exception table','Option B at full strength','A scatter chart over a ranked table. Every row has the resolution, the price and three buttons.',1024)+AT.fig('alt-prevalidate.webp','Athena table view with a collaborators panel','Prevalidation, with colleagues beside the row','Approvers are one click away from the row they are approving.',1024)+'</div>';
+      h+='<div class="sr-insight rv"><small>The call</small>Cards became the primary landing page, because explaining what matters is the job of the first screen. The table stayed as the alternate view for people who want to work through a queue quickly.</div></section>';
+
+      /* 06 exception to execution */
+      h+=sec('06','Exception to execution','Every exception opens into <em>one page</em>','Whatever the cause, an exception opens into the same page. The business problem sits on top in plain words with four numbers. The solution sits below it as a chain of steps. From there the planner moves along one path: understand, explain, recommend, align, try, go deeper, execute, or refuse with a reason. Step through it below.');
+      h+=AT.viewer('flow')+'</section>';
+
+      /* 07 authority */
+      h+=sec('07','Authority','Same page, <em>two kinds of authority</em>','When Paula has the authority, the page says so and offers Execute now. When she does not, the same layout turns into a request. The sentence names the people who must agree, their faces and yes or no boxes appear beside it, and the action waits for their answers. One layout, two states, nothing to switch.');
+      h+='<div class="at-duo">'+AT.fig('rec-full.webp','Athena recommended resolution with full authority','Full authority','“You have full authority over the decisions.” Execute now is the main action.')+AT.fig('rec-collab.webp','Athena recommended resolution that needs approval','Needs approval','Approvers are named in the sentence and appear in a collaborators panel with a thread.')+'</div></section>';
+
+      /* 08 simulation */
+      h+=sec('08','Simulation','Try it <em>before you commit it</em>','The recommendation is a starting point. Simulation lets Paula move the levers and watch cost, stock and customers change before anything reaches the transactional system. The workspace follows the problem: a production problem offers alternate production and subcontracting, a stock problem offers substitution and transfer.');
+      h+='<div class="at-duo">'+AT.fig('sim-2.webp','Athena simulation workspace for a production problem','A production problem','Optimal Solution, Alternate Production, Subcontract Production.',1315)+AT.fig('sim-3.webp','Athena simulation workspace for a stock problem','A stock problem','Optimal Solution, Substitute Stock, Transfer Stock.',1317)+'</div>';
+      var sm=[['Show the change','Edited cells keep the old value, struck through, beside the new one in a green outline. She can see her own edit and undo it.','She trusts what she changed.','A denser grid than a plain table.'],['Two charts, two worries','Demand satisfaction and capacity against load answer the two questions that sink a plan: are customers served and can the network carry it.','She sees a bad plan before it is sent.','Two more charts on an already full page.'],['Compare plans with marks','Impacted KPIs stack base, system, alternate production and subcontract production as small bars, so plans compare at a glance.','Four plans read as one picture.','Small marks need good contrast. See the end of this page.'],['A time slider on the charts','A vertical slider from 0 to 60 days changes the window of both charts.','Near-term pain and long-term load come from one view.','One more control to explain.']];
+      h+='<div class="os-dec">'+sm.map(function(o,i){return '<div class="sr-card rv"><span class="ix">DECISION 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p><dl><div><dt>For the planner</dt><dd>'+o[2]+'</dd></div><div><dt class="t">The trade-off</dt><dd>'+o[3]+'</dd></div></dl></div>'}).join('')+'</div></section>';
+
+      /* 09 dismissals */
+      h+=sec('09','Learning from no','A dismissal is <em>a signal</em>','Refusing a recommendation is information, so the product asks for it. Three short reasons and a free line cover most cases: the cost is too high, it cannot be executed, or the impact is not significant. A button right beside them, Show me another option, keeps her moving. A refusal with a reason can steer the next recommendation. A refusal without one is a dead end for both sides.');
+      h+='<div class="at-duo" style="grid-template-columns:1fr">'+AT.fig('rec-dismiss.webp','Athena dismiss dialog over the recommendation','Dismiss, with a reason','The dialog opens over the dimmed recommendation. Primary: Show me another option.')+'</div></section>';
+
+      /* 10 automation */
+      h+=sec('10','Automation','Earn trust, then <em>take the work away</em>','Athena makes some decisions on its own, and the home screen says how many in its first sentence. A Decisions chart compares manual and automated calls by month, and an Automated Decisions list opens each one. An automated resolution ends the same way a manual one does: what the problem was, what the system did, and what it secured.');
+      h+='<div class="at-duo">'+AT.fig('auto-list.webp','Athena list of automated decisions','Automated Decisions','Each decision has a one-line summary and a View Details button.')+AT.fig('auto-detail.webp','Athena automated resolution for a customer order change','An automated resolution','“Good job Paula! We secured $14,123 of revenue automatically.”')+'</div>';
+      h+='<div class="sr-insight rv"><small>The idea</small>Automation is only as welcome as it is legible. Every automated decision keeps its problem, its action and its result on a page the planner can open, so trust can be earned one decision at a time.</div></section>';
+
+      /* 11 visual system */
+      h+=sec('11','Visual system','A control-room <em>palette</em>','Planners watch this screen for hours, so it is dark and quiet. Colour is reserved for meaning: red is a problem, amber is attention, green is secured, and blue is only ever an action. The biggest type in any block is the money.');
+      var sw=[['#32444b','Page','Background'],['#1f3138','Panel','Header and panels'],['#364e57','Card','Cards and inputs'],['#007ab4','Action','Buttons and links'],['#e23c3d','Risk','Problems and refusals'],['#dea508','Caution','Costs and attention'],['#059d51','Secured','Revenue won back']];
+      h+='<div class="at-sw rv">'+sw.map(function(s){return '<div><i style="background:'+s[0]+'"></i><span><b>'+s[1]+'</b>'+s[0]+' · '+s[2]+'</span></div>'}).join('')+'</div></section>';
+
+      /* 12 measure */
+      h+=sec('12','Measuring it','How I would <em>prove it</em>','');
+      var mt=[['Speed',['Time from alert to decision','Share of exceptions resolved in the first session']],['Quality',['Revenue secured per decision','How often a simulated plan is executed unchanged']],['Trust',['Share of decisions made automatically','Automated decisions reopened by a planner']],['Collaboration',['Approval turnaround time','Requests agreed without leaving the page']],['Learning',['Dismissals by reason','How often Show me another option ends in an execute']]];
+      h+='<div class="os-metrics">'+mt.map(function(m,i){return '<div class="sr-card rv"><span class="ix">0'+(i+1)+' · '+m[0].toUpperCase()+'</span><ul>'+m[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'<div class="sr-card guard rv" style="grid-column:auto"><span class="ix">GUARDRAIL</span><ul><li>Cost to serve per decision must not rise as speed does. A faster wrong answer is the failure this product exists to prevent.</li></ul></div></div>';
+      h+='<p class="sr-note rv">These are the measures I would hold the product to. Numbers belong to a pilot, so none are claimed here.</p></section>';
+
+      /* 13 looking back */
+      h+=sec('13','Looking back','Where I would <em>push next</em>','');
+      var rv2=[['Raise the contrast of small text','Axis labels, table headers and the labels on the KPI marks are small and soft on the dark panels. Next: bring all of it to AA contrast and set a minimum size for anything a planner must read.'],['Tame the lever rail','Sliders are powerful, but a long stack scrolls once there are many levers. Next: group levers by type and pin the running total so the cost is always in view.'],['Approvals away from a desk','Approvers are often travelling. Next: a light approve-or-not view that opens from a notification and shows the same four numbers.'],['An audit view for the system’s calls','Automated decisions show what was done. Next: what triggered each one, what alternatives it weighed and how to undo it.']];
+      h+='<div class="sr-dec">'+rv2.map(function(o,i){return '<div class="sr-card rv"><span class="ix">NEXT 0'+(i+1)+'</span><h4>'+o[0]+'</h4><p>'+o[1]+'</p></div>'}).join('')+'</div></section>';
+      return h;
+    },
+    mount:function(){SR.mount();$$('#case-root .at-v').forEach(function(v){AT.show(v,0)})}
+  };
+  (function(){
+    var rt=document.getElementById('case-root');if(!rt)return;
+    rt.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('[data-at-t]');
+      if(t){AT.show(t.closest('.at-v'),+t.dataset.atT);return}
+      var p=e.target.closest&&e.target.closest('[data-at-p]');
+      if(p){AT.pick(p.closest('.at-v'),+p.dataset.atP)}
+    });
+  })();
   (function(){
     var rt=document.getElementById('case-root');if(!rt)return;
     rt.addEventListener('click',function(e){
