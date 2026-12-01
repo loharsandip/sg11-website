@@ -331,6 +331,21 @@ a.proj-head{display:grid}
 .cs-body .shots{margin-top:28px}
 .cnext{margin-top:clamp(72px,10vw,140px);border-top:1px solid var(--line)}
 @media (max-width:900px){.cmeta{grid-template-columns:repeat(2,1fr)}.cs{grid-template-columns:1fr;gap:14px}}
+/* touch feedback: tiles press in, brighten and ripple from the fingertip */
+.door,.tile,.card,.proj-head{-webkit-tap-highlight-color:transparent}
+.door{transition:flex .8s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tile{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.proj-head{transition:padding .5s var(--ease),color .3s,background .4s}
+.door.pressed,.tile.pressed,.card.pressed{transform:scale(.968)}
+.door.pressed{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 24px 60px -20px rgba(0,0,0,.7)}
+.door.pressed .art,.door.pressed .ph,.tile.pressed .ph{transform:scale(1.09)}
+.tile.pressed{box-shadow:0 0 0 1px rgba(255,255,255,.28),0 18px 44px -18px rgba(0,0,0,.65)}
+.card.pressed{border-color:var(--accent)}
+.proj-head.pressed{background:var(--tint)}
+.proj-head.pressed .t{color:var(--accent)}
+.tap-ripple{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--rc,rgba(255,255,255,.5)) 0%,transparent 68%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:tapr .8s var(--ease) forwards}
+.card .tap-ripple{--rc:color-mix(in srgb,var(--accent) 38%,transparent)}
+@keyframes tapr{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .domains{display:flex;flex-wrap:wrap;gap:10px}
 
 /* meditation */
@@ -955,6 +970,29 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     });
   }
 
+
+  /* touch feedback */
+  if(!reduce){
+    var pr=null, TS='.door,.tile,.card,.proj-head';
+    doc.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse')return;
+      var el=e.target.closest&&e.target.closest(TS); if(!el)return;
+      pr={el:el,x:e.clientX,y:e.clientY,ok:true}; el.classList.add('pressed');
+    },{passive:true});
+    function endPress(e,tap){
+      if(!pr)return; var el=pr.el, d=pr; pr=null;
+      if(tap&&d.ok&&el.matches('.door,.tile,.card')){
+        var r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        var size=2*Math.sqrt(Math.max(x,r.width-x)*Math.max(x,r.width-x)+Math.max(y,r.height-y)*Math.max(y,r.height-y));
+        var rp=doc.createElement('span'); rp.className='tap-ripple'; rp.style.cssText='left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px';
+        el.appendChild(rp); setTimeout(function(){rp.remove()},850);
+      }
+      setTimeout(function(){el.classList.remove('pressed')},tap?160:0);
+    }
+    doc.addEventListener('pointermove',function(e){if(pr&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>10)pr.ok=false},{passive:true});
+    doc.addEventListener('pointerup',function(e){endPress(e,true)},{passive:true});
+    doc.addEventListener('pointercancel',function(e){endPress(e,false)},{passive:true});
+  }
 
   /* mobile menu */
   var mn=$('#menu'), mb=$('#menu-btn'), mc=$('#menu-close');
