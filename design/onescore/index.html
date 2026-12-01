@@ -1129,6 +1129,26 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       "home.webp"
     ],
     "sections": []
+  },
+  {
+    "slug": "order-optimization",
+    "title": "Order Optimization",
+    "kind": "Enterprise · Supply chain planning",
+    "custom": "scpo",
+    "dir": "scpo",
+    "wide": true,
+    "hue": 200,
+    "summary": "A planner's workspace for reviewing, adjusting and approving replenishment orders at volume, from a morning dashboard down to the quantity on a single SKU.",
+    "role": "Product designer, end to end",
+    "team": "",
+    "timeline": "",
+    "tools": "",
+    "todo": false,
+    "thumb": [
+      "order.webp",
+      "dash.webp"
+    ],
+    "sections": []
   }
 ]
 </script>
@@ -1176,7 +1196,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
-    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:pr.custom==='athena'?AT:pr.custom==='cars24'?CA:pr.custom==='defence'?DI:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
+    var CR=pr.custom==='sarathi'?SR:pr.custom==='onescore'?OS:pr.custom==='athena'?AT:pr.custom==='cars24'?CA:pr.custom==='defence'?DI:pr.custom==='scpo'?SP:null;if(CR){var hh=CR.html(pr);if(projects.length>1)hh+='<div class="cnext"><a class="proj-head" href="'+href('case:'+nx.slug)+'" data-go="case:'+esc(nx.slug)+'"><span class="n">Next</span><span class="t">'+esc(nx.title)+'</span><span class="d">'+esc(nx.kind)+'</span><span class="ar">'+ARW+'</span></a></div>';$('#case-root').innerHTML=hh;CR.mount();return}
     var h='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
     h+='<h1 class="xl" style="font-size:clamp(3rem,8vw,7rem);margin-top:28px">'+esc(pr.title)+'</h1>';
     h+='<p class="lede" style="margin-top:24px;max-width:56ch">'+esc(pr.summary)+'</p>';
@@ -1504,7 +1524,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     mount:function(){SR.mount()}
   };
   var AT={
-    A:function(p){return (pathMode?'/':'')+'assets/athena/'+p},
+    A:function(p){return (pathMode?'/':'')+'assets/'+(p.charAt(0)==='~'?p.slice(1):'athena/'+p)},
     D:{
       home:[
         {t:'Urgency Meter',f:'home-urgency.webp',h:1074,alt:'Athena home screen with KPI impact, the Urgency Meter bubble chart, Needs Action cards, decisions and fill rate',cap:'Week view, clustered · compare to last day, week or year',pins:[
@@ -1687,6 +1707,149 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     },
     mount:function(){SR.mount();$$('#case-root .at-v').forEach(function(v){AT.show(v,0)})}
   };
+  AT.D.dash=[{t:'Morning dashboard',f:'~scpo/dash.webp',h:1176,alt:'Supply chain planning dashboard with KPI impact, orders, to-do lists, critical exceptions, notifications and favourites',cap:'The planner’s first screen · KPIs, work queues, exceptions',pins:[
+    [20.8,12.2,'A greeting that counts','“You have 16 critical exceptions.” The first line says how much of the day is urgent before she reads anything else.'],
+    [41,23.1,'KPIs with a verdict','On-time performance, revenue, margin and utilisation each show the change against the period, with a red, amber or green rail beside the number.'],
+    [10.6,40.8,'All orders at a glance','A ring splits total orders into due, other and approved, so she sees the size of today’s queue against the whole.'],
+    [62.8,36.6,'Orders to do, by state','Tabs for Due, Other and Approved, each with a count. The rows below name the reason an order stalled, such as a failed auto approval.'],
+    [93.4,36.6,'Exceptions to do, by kind','Warnings, SKU, Setup and System each have their own count, so she can work one kind at a time.'],
+    [63.2,56.8,'Critical exceptions, ranked','A red or amber rail marks severity. A circle at the end of each row opens the item.'],
+    [93,77.1,'Favourites that go straight in','Shortcuts into the screens she uses most, across planning modules, not just this one.']]}];
+AT.D.queue=[
+  {t:'Due orders',f:'~scpo/list.webp',h:916,alt:'List of due orders with priority flags, delay, SKU count and arrival date',cap:'Due orders · 100 rows a page',pins:[
+    [21.3,15.6,'The list says what it is','“Due Orders. Order list for order optimization.” The title and the sentence under it set the scope of the page.'],
+    [10.1,27.1,'Priority you can see','A coloured flag sits in front of every order ID, so urgency reads before any text does.'],
+    [70.5,27.1,'How late it is','The Delayed column shows days against the need date, so the oldest problems sort to the top.'],
+    [83.2,14.8,'Approve in bulk','Orders can be ticked and approved together, which is the point of a queue this long.'],
+    [29.2,90.9,'Built for volume','A rows-per-page control and a count of the whole list. The design assumes thousands of orders, not dozens.'],
+    [95,14.8,'More, out of the way','Export, related pages and properties sit behind one menu.']]},
+  {t:'The menu',f:'~scpo/list-menu.webp',h:916,alt:'Order list with the more menu open showing Export, Related Pages and Properties',cap:'Export · Related pages · Properties',notes:[
+    ['Three actions, no more','Export, Related Pages and Properties are the only things behind the ••• button.'],
+    ['Properties is where it becomes hers','The last item opens the settings that shape this page, described in the next tabs.'],
+    ['Primary actions stay outside','Approve Orders and Clear Filters stay in the header, so the menu holds only what is occasional.']]},
+  {t:'Choose a page to tailor',f:'~scpo/prop-pick.webp',h:843,alt:'Order level property dialog with a properties for dropdown listing Main, Order Search and OrderSKU list',cap:'Properties are set per page',notes:[
+    ['One dialog, scoped by page','A Properties for menu picks Main, Order List, Order Details, Order Search or OrderSKU List, so the same dialog serves every screen.'],
+    ['Settings follow the work','A planner who lives in the SKU list can set it up differently from one who lives in the order list.'],
+    ['Nothing is applied until Done','Done and Cancel sit at the top right of the dialog, where she is already looking.']]},
+  {t:'Choose columns',f:'~scpo/prop-cols.webp',h:916,alt:'Order level property dialog with available columns tree, selected columns and display options',cap:'Available columns on the left, selected columns on the right',notes:[
+    ['A tree of what exists','Available columns are grouped by Item, Loc, SKU and parameter sets, with a search box at the top.'],
+    ['Each chosen column is configurable','Display name, data type, sort, text colour, background colour and relation can be set per column.'],
+    ['Freeze what must stay','A number field sets how many columns stay fixed while the rest scroll sideways.']]},
+  {t:'Order details settings',f:'~scpo/prop-detail.webp',h:916,alt:'Order level property dialog for order details with recalculation limit and totals options',cap:'Order details · recalculation limit, totals and load manager',notes:[
+    ['Limits stated plainly','A cap on how many order SKUs recalculate interactively, set to 1000 here, protects the system on very large orders.'],
+    ['Totals are opt in','Unrounded, supplemental and forward buy totals can each be shown or hidden.'],
+    ['Same pattern, different page','The column picker is the same one, so there is nothing new to learn.']]}];
+AT.D.order=[
+  {t:'The order',f:'~scpo/order.webp',h:1401,alt:'Order details with summary, order totals, rules and a filterable SKU list',cap:'Order details · summary, totals, rules, SKUs',pins:[
+    [79.9,8.4,'Approve or recalculate','Approve Order and Recalculate Order sit beside previous and next arrows, so she can move through the queue without going back to the list.'],
+    [93.1,13.9,'Status in one line','Source, destination, transport mode, arrival, coverage, lead time and delay are in one card. Due is in red.'],
+    [41.7,25,'Where the time goes','A single bar splits lead time, need and the optimisation window, so the order’s timeline reads at a glance.'],
+    [47.9,31.8,'Totals in every unit','Cubic feet, pounds, pallets, eaches, inner packs, case packs and layers, each shown unrounded and rounded for need, network minimum and final.'],
+    [76.4,28.5,'The rules behind the numbers','Network minimum, load build rule, load maximum, load minimum and load sequence rule are listed next to the totals they shape.'],
+    [22.9,61.5,'Exceptions as filters','Each tile is a count and a reason, with a coloured rail for severity. Select one and the list below shows only those SKUs.'],
+    [76.4,64.6,'Say what the tile means','Truncated labels open a plain explanation on hover, such as why a supersession relationship is not supported.'],
+    [49,74.7,'Edit where she reads','The SOQ is a stepper inside the row. A small trend icon beside it shows the item’s depletion without leaving the table.']]},
+  {t:'Trend in a row',f:'~scpo/order-spark.webp',h:1401,alt:'Order details with a hover chart over the trend icon in an SKU row',cap:'Hover the trend icon for the order point and order-up-to level',notes:[
+    ['Evidence at the point of edit','A small chart opens beside the quantity, with the order point and the order-up-to level.'],
+    ['Without leaving the order','She can check a number and change it in one place.'],
+    ['One click to go deeper','The item name opens the full SKU screen when a glance is not enough.']]},
+  {t:'Folded totals',f:'~scpo/order-collapsed.webp',h:1020,alt:'Order details with order totals folded to a single header',cap:'Order totals folded away',notes:[
+    ['Make room for the list','Order Totals collapses to one header so the SKU list gets the screen.'],
+    ['Summary stays','The order summary remains on top, so she never loses which order she is in.'],
+    ['Her choice','Folding is a toggle, not a setting, so it costs nothing to change her mind.']]},
+  {t:'More actions',f:'~scpo/order-menu.webp',h:1406,alt:'Order details with the more menu open showing load manager, related pages, order group, delete, create new, edit order parameters and approve and create new',cap:'Load manager · Related pages · Order group · Delete · Create new · Edit parameters · Approve and create new',notes:[
+    ['Seven actions, one menu','The less common jobs live here, so the header stays calm.'],
+    ['Approve and create new','Approving and starting the next order in one move removes a step for a planner who works through a batch.'],
+    ['Delete is plainly named','It sits in the list among peers, with no special styling, because a confirmation does the protecting.']]}];
+AT.D.sku=[
+  {t:'SOQ and depletion',f:'~scpo/sku.webp',h:1134,alt:'SKU details with SOQ components, a depletion graph and SKU exceptions',cap:'SKU details · where a suggested quantity comes from',pins:[
+    [25,12.6,'The count is the headline','“This order contains 06 SKU Exceptions.” The page opens on how many problems this item has.'],
+    [82.3,12,'Change or clear','Change SOQ and Clear SOQ are in the header, next to where she is reading the cause.'],
+    [25.7,38.5,'The number, broken down','SOQ in eaches and its coverage duration, then the order point, the order-up-to level and other details, each folded into a group.'],
+    [22.2,43.6,'Order point, named','“Time to Buy: Yes” appears in the group title, so the reason to order now is stated, not implied.'],
+    [53.5,42.8,'A depletion graph','Stock over twelve periods, with a table of demand and supply by date under it, and a toggle for legends.'],
+    [92.2,41.6,'Exceptions in words','A list of what is wrong with this SKU, such as a stock out within lead time.'],
+    [19.2,77.2,'Four kinds of evidence','Order bracket cost, supplemental orders, deals and suppression each get their own tab.']]},
+  {t:'Supplemental orders',f:'~scpo/sku-supp.webp',h:1123,alt:'SKU details with the supplemental order details tab open',cap:'Supplemental order details',notes:[
+    ['Orders that already exist','Supplier order, need quantity, arrival date, hold-out release, status and group type.'],
+    ['Status is a word','Planned, Separate and Regular are written out, so there is nothing to decode.'],
+    ['Same frame, new table','The tab changes the table and nothing else on the page.']]},
+  {t:'Deals',f:'~scpo/sku-deal.webp',h:1123,alt:'SKU details with the deal SKU details tab open',cap:'Deal SKU details',notes:[
+    ['A deal in one row','Deal, effective and discontinue dates, deal type, discount and extra dating duration.'],
+    ['Why it matters to quantity','A deal can change how much is worth buying, so it sits beside the SOQ and not in another module.'],
+    ['Plain discount text','The discount is written as a sentence the buyer can read aloud.']]},
+  {t:'Suppression',f:'~scpo/sku-supr.webp',h:1123,alt:'SKU details with the suppression details tab open',cap:'Suppression details',notes:[
+    ['Why an item is held back','The suppressed item, its effective and discontinue dates, quantity and priority.'],
+    ['Linked to the exception above','It explains the “Suppression relationship” line in the exceptions list.'],
+    ['Priority is visible','Priority and extra dating duration are in the row, not hidden in a detail view.']]},
+  {t:'Order point rules',f:'~scpo/sku-op.webp',h:1217,alt:'SKU details with the order point group expanded to show rule, minimum coverage date and order coverage duration',cap:'Order point group expanded',notes:[
+    ['Open the group, see the rule','The order point expands to show its rule, the minimum coverage date and the order coverage duration.'],
+    ['Joint, in words','The rule is named, so a planner can say why the system waited.'],
+    ['One group at a time','Opening one group does not push the others out of view.']]},
+  {t:'Change SOQ',f:'~scpo/sku-soq.webp',h:843,alt:'Change SOQ dialog with override, system, current, major ship and minor ship quantities',cap:'Override against the system’s own number',notes:[
+    ['The system’s number stays visible','Override SOQ is the only editable field. System SOQ, major ship quantity and minor ship quantity sit beside it, read only.'],
+    ['Current, for comparison','The current SOQ is shown too, so she sees what her change moves from and to.'],
+    ['Small and quick','A small dialog with Done and Cancel. It is built for a change she makes many times a day.']]}];
+
+  var SP={
+    A:function(p){return (pathMode?'/':'')+'assets/scpo/'+p},
+    fig:function(f,alt,b,t,h){return '<figure class="at-fig rv"><span class="im"><img src="'+SP.A(f)+'" alt="'+alt+'" loading="lazy" decoding="async" width="1440" height="'+h+'"></span><figcaption><b>'+b+'</b>'+t+'</figcaption></figure>'},
+    html:function(pr){
+      var A=SP.A,h='';
+      h+='<a class="back" href="'+href('design')+'" data-go="design">'+ARW+'All projects</a>';
+      h+='<div class="sr-hero"><span class="sr-eyebrow">Case study · Enterprise · Supply chain planning</span>';
+      h+='<h1 class="xl" style="font-size:clamp(2.6rem,7vw,6rem);margin-top:22px">Order Optimization</h1>';
+      h+='<p class="lede" style="margin-top:24px;max-width:60ch">A planner’s workspace for reviewing, adjusting and approving replenishment orders at volume. I designed it end to end, from the morning dashboard down to the quantity on a single SKU.</p></div>';
+      h+='<div class="sr-stage at-stage" id="sr-stage"><span class="tag">Dashboard · Orders · SKUs</span><div class="at-scene"><div class="at-c at-c1"><img src="'+A('sku.webp')+'" alt="SKU details with depletion graph" decoding="async"></div><div class="at-c at-c3"><img src="'+A('dash.webp')+'" alt="Planning dashboard" decoding="async"></div><div class="at-c at-c2"><img src="'+A('order.webp')+'" alt="Order details with totals, rules and SKU list" decoding="async"></div></div></div>';
+      h+='<div class="cmeta"><div><small>Role</small><span>Product designer, end to end</span></div><div><small>Platform</small><span>Enterprise web, tablet to desktop</span></div><div><small>Users</small><span>Supply chain planners</span></div><div><small>Focus</small><span>Review and approve orders at volume</span></div></div>';
+
+      h+=CA.sec('01','The problem','A planner approves orders. <em>The system</em> suggests them.','Replenishment starts with a system suggestion. The planner’s job is to decide whether to trust it. That means checking the totals, the rules that shaped them and the handful of items where something looks wrong, then changing a quantity, recalculating and approving. In most tools those checks sit on different screens, so the work is gathering, not judging. I designed one path from the queue to the quantity.');
+      h+='<blockquote class="os-quote rv">Let a planner review, adjust and approve an order with confidence, and see why the system suggested it.<small>The aim</small></blockquote>';
+      h+=CA.cards([['Volume','The list pages through thousands of orders and each order holds many SKUs. Nobody can read all of it, so the design has to say where to look.'],['Rules out of sight','Minimums, maximums and load rules shape every number. If they sit on another screen, a planner cannot tell why a quantity is what it is.'],['Numbers that ripple','Changing one SOQ changes totals, loads and coverage. Without recalculation close at hand, a planner is guessing at the effect.']])+'</section>';
+
+      h+=CA.sec('02','The people','One planner, <em>a long queue</em>','The product is built around Paula, who owns replenishment orders for a set of sources and destinations. She works through them in batches and rarely wants to leave a screen to find an answer.');
+      h+='<div class="sr-persona rv"><div class="sr-id"><div class="sr-av">P</div><h4>Paula</h4><div class="sub">Supply chain planner</div><dl><div><dt>Owns</dt><dd>Due orders for her sources and destinations</dd></div><div><dt>Works in</dt><dd>Batches, from a queue</dd></div><div><dt>Starts the day asking</dt><dd>Which orders are due, and which are in trouble?</dd></div></dl></div><div class="sr-gp"><ul><h5>She needs to</h5><li>See today’s queue and its worst items first</li><li>Know why an order has the totals it has</li><li>Fix a quantity without leaving the order</li><li>Recalculate and see the effect before approving</li><li>Make the lists and views match how she works</li></ul><ul class="pain"><h5>What gets in the way</h5><li>Thousands of rows with the same weight</li><li>Rules on one screen and numbers on another</li><li>Truncated labels she cannot decode</li><li>A quantity changed in one place and checked in another</li><li>One fixed set of columns for every planner</li></ul></div></div></section>';
+
+      h+=CA.sec('03','Principles','Six rules the <em>screens follow</em>');
+      h+=CA.cards([['Start from what is due','The dashboard and the list both open on the work that is waiting, not on a menu.'],['Totals before lines','An order is judged by its totals first, in every unit, and by its SKUs second.'],['Rules beside numbers','The rules that shaped a total are on the same screen as the total.'],['Exceptions as filters','A tile with a count and a reason also filters the list. Reading and acting are one move.'],['Edit where you read','Quantities change in the row, with the evidence a click away.'],['Make the view yours','Columns, freezing and totals are set per page, so one product fits different planners.']])+'</section>';
+
+      h+=CA.sec('04','The morning start','Open with <em>what is waiting</em>','The dashboard is Paula’s first screen. It greets her with a number of critical exceptions, sets the weather with four KPIs and splits the work into orders to do and exceptions to do. Tap the numbered dots to see why each part is there.');
+      h+=AT.viewer('dash')+'</section>';
+
+      h+=CA.sec('05','The queue','A list built for <em>volume and for taste</em>','The order list is a table of due orders with a flag for priority, a count of days late and a count of SKUs. It pages in hundreds. Behind one menu sits a Properties dialog, so each planner can choose and freeze columns, and each page can be set up on its own.');
+      h+=AT.viewer('queue')+'</section>';
+
+      h+=CA.sec('06','The order','One screen to <em>judge an order</em>','An order opens on a summary card, the totals, the rules and the SKU list. Everything a planner needs to decide is on the page, and the controls to change it are within reach. Tap the dots to follow the page from top to bottom.');
+      h+=AT.viewer('order');
+      h+='<h3 class="sr-h rv" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:72px;max-width:26ch">Four choices <em>on that page</em></h3>';
+      h+=CA.cards([['Totals before lines','Need, network minimum and final are each shown unrounded and rounded, in seven units. A planner sees what the rounding did.'],['Rules next to totals','A Detail Table with Rules and Expressions, Dates, Exceptions and Notes keeps the reasons on the page. The first tab is rules, because rules are what she asks about.'],['Exceptions that filter','Ten tiles split the SKUs by reason, from SKU at risk to “unable to convert suggested order quantity”. A coloured rail gives severity and a count gives size.'],['An edit with evidence','The SOQ is a stepper in the row, with a trend icon beside it. She can see the depletion and change the number without opening the item.']])+'</section>';
+
+      h+=CA.sec('07','Acting on an order','Recalculate, load, <em>and set the rules</em>','Changes only matter if they can be tested and committed. Four dialogs carry that work, and each is small, with Done or Recalculate at the top right.');
+      h+='<div class="at-duo">'+SP.fig('recalc.webp','Recalculate order dialog with build type, force optimize, keep user adjustments and order place date','Recalculate','Build type, a Force Optimize box, whether to keep her adjustments, and the order place date.',843)+SP.fig('load.webp','Load summary dialog listing load ID, status, percent full, shipping date and arrival date','Load summary','Each load with its status, how full it is and its shipping and arrival dates.',843)+'</div>';
+      h+='<div class="at-duo">'+SP.fig('params.webp','Edit order parameters dialog with lead time, calendars and optimisation settings','Edit order parameters','Lead time, calendars and optimisation rules, grouped under plain headings.',810)+SP.fig('params-cap.webp','Edit order parameters dialog showing network capacity rows with add and remove controls','Network capacity','Minimum capacity by unit of measure. A plus adds a row and a minus removes it.',810)+'</div>';
+      h+=CA.cards([['Keep her adjustments','Recalculating asks whether to keep the planner’s own changes. The default is Yes, so a refresh never undoes her work.'],['Force optimise, on request','A box she has to tick. The slower, heavier run is a choice, not a default.'],['Loads, not just totals','The load summary shows whether each load is satisfied and how full it is, so a good total cannot hide a poor truck.'],['Settings in groups','Parameters are grouped as lead time, calendars, optimisation and general, with rows that can be added where a rule repeats.']])+'</section>';
+
+      h+=CA.sec('08','The SKU','Ask the number <em>why</em>','Clicking an item opens its detail. The SOQ, the suggested order quantity, is broken into the order point, the order-up-to level and the rest, with a depletion graph beside it and the exceptions in words. Tap through the tabs for the evidence behind it.');
+      h+=AT.viewer('sku');
+      h+=CA.cards([['Break the number into parts','The SOQ is shown with the groups that produce it, each folded so she opens only what she needs.'],['A graph with its data','The depletion graph has the demand and supply table directly under it, so the picture and the figures agree.'],['Four tabs for four kinds of evidence','Costs, supplemental orders, deals and suppression each have a tab, with the same frame around them.'],['Override beside the system’s number','Changing the SOQ shows the system’s figure next to the override, so a planner knows what she is changing.']])+'</section>';
+
+      h+=CA.sec('09','Visual system','A light, <em>quiet</em> workspace','Planners read tables for hours, so the product is light and calm. Colour carries meaning: red is a problem, amber is attention, green is healthy, and blue is only an action. The same three colours rail the KPIs, the exception tiles and the priority flags.');
+      var sw=[['#454b5e','Top bar','Product bar','dark slate'],['#00a9df','Header band','Page title and actions','sky blue'],['#ffffff','Card','Content on a quiet page','white'],['#4ca2fe','Action','Buttons and links','blue'],['#cb1014','Risk','At risk and late','red'],['#f4b603','Caution','Needs attention','amber'],['#02ac5a','Healthy','On track','green']];
+      h+='<div class="at-sw rv">'+sw.map(function(c){return '<div><i style="background:'+c[0]+'"></i><span><b>'+c[1]+'</b>'+c[0]+' · '+c[2]+'</span></div>'}).join('')+'</div></section>';
+
+      h+=CA.sec('10','Measuring it','How I would <em>prove it</em>','These are the measures I would hold the product to. Numbers belong to a pilot, so none are claimed here.');
+      var ms=[['Speed',['Time to review and approve an order','Orders approved per planner per hour']],['Quality',['Share of approved orders changed by a later correction','How often a recalculation changes the decision']],['Trust',['Share of system orders approved unchanged','SOQ overrides, by reason']],['Reach',['Share of planners who customise their views','Time to first approval for a new planner']]];
+      h+='<div class="os-metrics rv">'+ms.map(function(m,i){return '<div class="sr-card"><span class="ix">0'+(i+1)+' · '+m[0].toUpperCase()+'</span><ul>'+m[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+      h+='<div class="sr-card guard rv" style="margin-top:14px"><span class="ix">GUARDRAIL</span><ul><li>Approval must not get faster by getting less accurate. A faster wrong order is the failure this product exists to prevent.</li></ul></div></section>';
+
+      h+=CA.sec('11','Looking back','Where I would <em>push next</em>');
+      h+=CA.cards([['Replace the filler','The dashboard’s Critical Exceptions rows still carry placeholder text. Each row should name the order, the cause and the money at risk.'],['Make the tiles readable','Ten filter tiles with truncated labels ask her to hover for meaning. Shorter labels, or a legend, would remove the guesswork.'],['Bigger type in tables','Row labels and headers on the SKU screen are small and light. Raising them to a comfortable contrast would help all-day reading.'],['Explain the suggestion','A short “why this quantity” in the row, drawn from the order point and the rule, would let her trust the suggestion without opening the item.']])+'</section>';
+      return h;
+    },
+    mount:function(){SR.mount();$$('#case-root .at-v').forEach(function(v){AT.show(v,0)})}
+  };
+/*SP-END*/
+
   (function(){
     var rt=document.getElementById('case-root');if(!rt)return;
     rt.addEventListener('click',function(e){
