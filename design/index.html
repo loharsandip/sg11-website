@@ -136,6 +136,11 @@ body[data-page="home"] .nav nav{display:none}
 /* transitions + cursor */
 #curtain{position:fixed;inset:0;z-index:100;background:var(--c,#111);transform:translateY(100%);pointer-events:none;display:grid;place-items:center}
 #curtain::after{content:attr(data-label);font-family:var(--disp);font-style:italic;font-size:clamp(2.4rem,8vw,7rem);text-align:center;padding:0 5vw;line-height:1.05;color:#0b0c14;opacity:0;transition:opacity .3s}
+#curtain .cl{display:none;height:clamp(84px,15vw,160px);width:auto;opacity:0;transition:opacity .3s}
+#curtain.home .cl{display:block}
+#curtain.home::after{display:none}
+#curtain.home.in .cl{opacity:1;transition-delay:.25s}
+:root:not([data-theme="light"]) #curtain .cl-b,:root[data-theme="light"] #curtain .cl-c{display:none!important}
 #curtain.in{transition:transform .55s cubic-bezier(.77,0,.18,1);transform:translateY(0)}
 #curtain.in::after{opacity:1;transition-delay:.25s}
 #curtain.out{transition:transform .6s cubic-bezier(.77,0,.18,1);transform:translateY(-100%)}
@@ -435,7 +440,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
         <p class="lede rv"><b>Product designer by profession, seeker by nature.</b> I solve complex problems through user experience design, turning layered systems, data and workflows into products that feel simple and respect people's time. Alongside, I practise alternative healing, helping people release stress and feel whole again. As faculty with the Art of Living, I facilitate yoga and meditation workshops, and I engineer sound for live rooms.</p>
       </div>
       <div class="rv hero-img">
-                <img class="me" src="/me.webp" width="950" height="1060" alt="Sandip Gadilohar, Principal UX Designer and healing practitioner">
+                <img class="me" src="/me.webp" onerror="this.onerror=null;this.src='me.webp'" width="950" height="1060" alt="Sandip Gadilohar, Principal UX Designer and healing practitioner">
         <div class="me-soft" aria-hidden="true"></div>
       </div>
     </div>
@@ -613,7 +618,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     passions:{t:'Music, Sound & Passions | Sandip Gadilohar',d:"Photography, guitar, sound engineering, sport and cooking: what fills Sandip Gadilohar's time beyond design and teaching."}
   };
   var pathMode=/^(www\.)?sg11\.in$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  var colors={home:'#f2eee7',design:'#8a97ff',meditation:'#ffb04a',passions:'#46d6c3'};
+  var colors={home:'var(--bg)',design:'#8a97ff',meditation:'#ffb04a',passions:'#46d6c3'};
   var cur='home', busy=false;
   function setMeta(p){
     doc.title=meta[p].t;
@@ -637,14 +642,16 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     }
     return pages.indexOf(h)>-1?h:'home';
   }
+  (function(){var cu=$('#curtain');$$('.nav .logo').forEach(function(im){var n=im.cloneNode(false);n.className='cl '+(im.classList.contains('logo-b')?'cl-b':'cl-c');n.alt='';n.setAttribute('aria-hidden','true');cu.appendChild(n)})})();
   function sync(){
     var p=target(); if(p===cur||busy)return;
     if(reduce){render(p);window.scrollTo(0,0);return}
     var c=$('#curtain'); busy=true;
-    c.style.setProperty('--c',colors[p]); c.dataset.label=p==='home'?'Sandip':p==='passions'?'Passion':p==='meditation'?'Mindfulness':p==='design'?'Design':p.charAt(0).toUpperCase()+p.slice(1);
-    c.className='in';
+    c.style.setProperty('--c',colors[p]); c.dataset.label=p==='home'?'':p==='passions'?'Passion':p==='meditation'?'Mindfulness':p==='design'?'Design':p.charAt(0).toUpperCase()+p.slice(1);
+    var hm=p==='home'?' home':'';
+    c.className='in'+hm;
     setTimeout(function(){
-      render(p);window.scrollTo(0,0);c.className='out';
+      render(p);window.scrollTo(0,0);c.className='out'+hm;
       setTimeout(function(){c.className='';busy=false;if(target()!==cur)sync()},620);
     },620);
   }
