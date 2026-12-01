@@ -211,6 +211,7 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .marquee div{display:inline-block;animation:slide 48s linear infinite;font-family:var(--disp);font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--mute)}
 .marquee span{margin:0 .9em}.marquee span:nth-child(even){color:var(--ink);font-style:normal;font-size:.5em;vertical-align:.45em}
 :root:not([data-theme="light"]) .marquee div,:root:not([data-theme="light"]) .marquee span:nth-child(even){color:#fff}
+:root[data-theme="light"] .marquee div,:root[data-theme="light"] .marquee span:nth-child(even){color:#000}
 @keyframes slide{to{transform:translateX(-50%)}}
 .doors{display:flex;gap:12px;height:clamp(430px,64vh,580px)}
 .door{color:#f2eee7;position:relative;flex:1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.4vw,34px);transition:flex .8s var(--ease);isolation:isolate}
