@@ -916,7 +916,8 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   (function(){var cu=$('#curtain');$$('.nav .logo').forEach(function(im){var n=im.cloneNode(false);n.className='cl '+(im.classList.contains('logo-b')?'cl-b':'cl-c');n.alt='';n.setAttribute('aria-hidden','true');cu.appendChild(n)})})();
   function sync(){
     var p=target(); if(p===cur||busy)return;
-    if(reduce){render(p);window.scrollTo(0,0);return}
+    /* project pages open instantly: the curtain is only for Home and the three verticals */
+    if(reduce||isCase(p)||(isCase(cur)&&p==='design')){render(p);window.scrollTo(0,0);return}
     var c=$('#curtain'); busy=true;
     c.style.setProperty('--c',isCase(p)?colors.design:colors[p]); c.dataset.label=isCase(p)?proj(p.slice(5)).title:p==='home'?'':p==='passions'?'Passion':p==='meditation'?'Mindfulness':p==='design'?'Design':p.charAt(0).toUpperCase()+p.slice(1);
     var hm=p==='home'?' home':'';
