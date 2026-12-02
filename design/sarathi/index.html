@@ -1049,8 +1049,8 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     <div class="ft">
       <h2 class="xl" style="font-size:clamp(3rem,8vw,7rem)">Say <em style="color:var(--accent)">hello.</em></h2>
       <ul class="links">
-        <li><a class="ulink" href="mailto:loharsandip50@gmail.com">Email</a></li>
-        <li><a class="ulink" target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send?phone=919922314661&amp;text=Hey%20Sandip%20%F0%9F%91%8B%20I%20was%20going%20through%20your%20website%20and%20genuinely%20loved%20what%20I%20saw.%20I%27d%20love%20to%20connect%20and%20have%20a%20quick%20word%20%E2%80%94%20when%20would%20be%20a%20good%20time%20to%20chat%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="ulink" id="mail-link" href="mailto:loharsandip50@gmail.com?subject=Hello%20from%20your%20website&amp;body=Hi%20Sandip%2C%20I%20came%20across%20your%20website%20and%20would%20love%20to%20connect.%20When%20would%20be%20a%20good%20time%20to%20chat%3F">Email</a></li>
+        <li><a class="ulink" target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send?phone=919922314661&amp;text=Hi%20Sandip%2C%20I%20came%20across%20your%20website%20and%20would%20love%20to%20connect.%20When%20would%20be%20a%20good%20time%20to%20chat%3F" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a class="ulink" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/sandipdlohar/">Instagram</a></li>
         <li><a class="ulink" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/sandipgadilohar/">LinkedIn</a></li>
         <li><a class="ulink" target="_blank" rel="noopener noreferrer" href="https://www.behance.net/loharsandip11">Behance</a></li>
@@ -1970,6 +1970,16 @@ AT.D.sku=[
 (function(){var b=document.getElementById('jr-btn'),c=document.getElementById('jr-body');if(!b||!c)return;
 b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);c.toggleAttribute('inert',!o)});
 c.setAttribute('inert','')})();
+</script>
+
+<script>
+(function(){var a=document.getElementById('mail-link');if(!a)return;
+a.addEventListener('click',function(e){
+  if(/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent))return;
+  e.preventDefault();
+  var raw=a.getAttribute('href').replace(/^mailto:/,''),to=raw.split('?')[0],p=new URLSearchParams(raw.split('?')[1]||'');
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(p.get('subject')||'')+'&body='+encodeURIComponent(p.get('body')||''),'_blank','noopener,noreferrer');
+});})();
 </script>
 </body>
 </html>
