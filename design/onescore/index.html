@@ -350,6 +350,32 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .jr-body.open .jr-in{opacity:1;transition-delay:.12s}
 .jr-body .tl{margin-top:clamp(36px,5vw,56px)}
 @media (prefers-reduced-motion:reduce){.jr-body,.jr-in,.jr-i svg{transition:none}}
+/* ===== Campaigns & creatives ===== */
+.cg-sec[hidden]{display:none}
+.cg-body .cg-lede{margin-top:clamp(28px,4vw,44px)}
+.cg-grp{margin-top:clamp(36px,5vw,60px)}
+.cg-grp h4{font-family:var(--disp);font-weight:400;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.1}
+.cg-grp h4 em{color:var(--accent);font-style:italic}
+.cg-grp p{margin-top:8px;color:var(--mute);font-size:.95rem;max-width:62ch}
+.cg-grid{margin-top:22px;columns:3 240px;column-gap:16px}
+.cg-t{all:unset;box-sizing:border-box;display:block;width:100%;break-inside:avoid;margin:0 0 16px;cursor:zoom-in;border-radius:12px}
+.cg-t:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cg-t .fr{display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.08)}
+.cg-t img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cg-t:hover img{transform:scale(1.035)}
+.cg-t .cp{display:block;margin-top:8px;color:var(--mute);font-size:.82rem;line-height:1.4}
+.cg-lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,14,.94);display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px)}
+.cg-lb.on{display:flex}
+.cg-lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cg-lb img{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:8px}
+.cg-lb figcaption{color:#cfcfe0;font-size:.9rem;text-align:center;max-width:60ch}
+.cg-lb button{all:unset;position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.06)}
+.cg-lb button:hover{background:rgba(255,255,255,.16)}
+.cg-lb button:focus-visible{outline:2px solid #b794ff;outline-offset:3px}
+.cg-lb .x{top:16px;right:16px}.cg-lb .pv{left:16px;top:50%;margin-top:-23px}.cg-lb .nx{right:16px;top:50%;margin-top:-23px}
+.cg-lb svg{width:18px;height:18px}
+@media (max-width:640px){.cg-grid{columns:2 140px;column-gap:10px}.cg-t{margin-bottom:10px}.cg-lb .pv,.cg-lb .nx{top:auto;bottom:16px;margin:0}}
+
 .tl .hl p{position:relative;padding-left:18px;margin-top:8px}
 .tl .hl p::before{content:"–";position:absolute;left:0;color:var(--accent)}
 a.proj-head{display:grid}
@@ -981,6 +1007,14 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
         <li><span class="when">Nov 2018 – Dec 2019</span><div><h4>Talkd Inc.</h4><p class="role">UX Analyst</p><p class="niche">Digital and creative agency for technology companies.</p><p class="brief">Ran end-to-end UX across aviation, transport management, eCommerce and banking, including a pet-friendly travel platform with Singapore Airlines that covered the workflows of ground staff, travellers and operators.</p><div class="imp"><div><b>80+</b><span>wireframes and prototypes</span></div><div><b>5+</b><span>UX audits</span></div><div><b>100+</b><span>hours of user research</span></div><div><b>20%</b><span>improvement in satisfaction scores</span></div></div></div></li>
         <li><span class="when">Jun 2017 – Nov 2018</span><div><h4>Chittlesoft Solutions</h4><p class="role">UX Designer</p><p class="niche">Design and software services company, Pune.</p><p class="brief">Drove the design process end to end, from user research, journey mapping and information architecture to wireframes and usability testing.</p></div></li>
       </ul>
+      </div></div>
+    </div>
+
+    <div class="sec journey cg-sec" id="cg-sec" hidden>
+      <button class="jr-h rv" type="button" id="cg-btn" aria-expanded="false" aria-controls="cg-body"><span><h3 class="lg">Campaigns &amp; <em>creatives</em></h3><small id="cg-small">Visual design · Art of Living events</small></span><i class="jr-i" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></i></button>
+      <div class="jr-body cg-body" id="cg-body"><div class="jr-in">
+        <p class="lede cg-lede">Pure graphic work, not product UX: social ads, Meta campaigns and event creatives I designed for Art of Living programs.</p>
+        <div id="cg-groups"></div>
       </div></div>
     </div>
 
@@ -1998,6 +2032,35 @@ AT.D.sku=[
 (function(){var b=document.getElementById('jr-btn'),c=document.getElementById('jr-body');if(!b||!c)return;
 b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);c.toggleAttribute('inert',!o)});
 c.setAttribute('inert','')})();
+</script>
+
+<script type="application/json" id="campaigns-data">[]</script>
+<script>
+(function(){var sec=document.getElementById('cg-sec');if(!sec)return;
+var data=[];try{data=JSON.parse(document.getElementById('campaigns-data').textContent)||[]}catch(e){}
+if(!data.length)return;
+var all=[],g=document.getElementById('cg-groups'),n=0,P=(/^(www\.)?sg11\.in$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'/':'')+'assets/campaigns/';
+data.forEach(function(gr){var d=document.createElement('div');d.className='cg-grp';
+ var h='<h4>'+gr.event+'</h4>'+(gr.note?'<p>'+gr.note+'</p>':'')+'<div class="cg-grid">';
+ gr.items.forEach(function(it){all.push(it);h+='<button class="cg-t" type="button" data-i="'+(all.length-1)+'"><span class="fr"><img loading="lazy" src="'+P+it.src+'" alt="'+(it.alt||it.cap||gr.event)+'"></span>'+(it.cap?'<span class="cp">'+it.cap+'</span>':'')+'</button>'});
+ d.innerHTML=h+'</div>';g.appendChild(d);n+=gr.items.length});
+document.getElementById('cg-small').textContent='Visual design · '+n+' pieces · Art of Living events';
+sec.hidden=false;
+var b=document.getElementById('cg-btn'),c=document.getElementById('cg-body');c.setAttribute('inert','');
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);c.toggleAttribute('inert',!o)});
+var lb=document.createElement('div');lb.className='cg-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Creative viewer');
+var ic=function(d){return '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'};
+lb.innerHTML='<button class="x" aria-label="Close">'+ic('M3 3l12 12M15 3L3 15')+'</button><button class="pv" aria-label="Previous">'+ic('M11 3L5 9l6 6')+'</button><button class="nx" aria-label="Next">'+ic('M7 3l6 6-6 6')+'</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(lb);
+var im=lb.querySelector('img'),cp=lb.querySelector('figcaption'),cur=0,last=null;
+function show(i){cur=(i+all.length)%all.length;var it=all[cur];im.src=P+it.src;im.alt=it.alt||it.cap||'';cp.textContent=it.cap||''}
+function open(i){last=document.activeElement;show(i);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on');document.documentElement.style.overflow='';if(last)last.focus()}
+g.addEventListener('click',function(e){var t=e.target.closest('.cg-t');if(t)open(+t.dataset.i)});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){show(cur-1)};lb.querySelector('.nx').onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+})();
 </script>
 
 <script>
