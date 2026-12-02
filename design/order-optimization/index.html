@@ -734,10 +734,10 @@ button.at-it{cursor:pointer}
 .os-pl button.on em{display:block}
 .os-gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
 .os-g{padding:26px 22px 22px;border-radius:22px;border:1px solid var(--line);background:rgba(127,120,170,.05);text-align:center}
-.os-g svg{width:100%;max-width:260px;height:auto;overflow:visible}
+.os-g svg{display:block;width:100%;max-width:260px;height:auto;overflow:visible;margin:0 auto}
 .os-g .rot{transform-origin:100px 100px;transform:rotate(150deg);transition:transform 1.8s cubic-bezier(.2,1.15,.3,1)}
 .in .os-g .rot,.os-g.in .rot{transform:rotate(var(--a))}
-.os-g .sc{font-family:var(--disp);font-size:2.6rem;line-height:1;margin-top:-6px}
+.os-g .sc{font-family:var(--disp);font-size:2.6rem;line-height:1;margin-top:10px}
 .os-g .sc small{font-family:var(--body);font-size:.8rem;color:var(--mute)}
 .os-g .vd{display:inline-block;margin-top:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
 .os-g .vd.ok{background:rgba(62,194,75,.16);color:#58d466}
@@ -1425,7 +1425,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       var t=(score-300)/600,a=150+t*240,seg=[['#e5483b',0],['#f5a02a',.25],['#f7d33b',.5],['#3ec24b',.75]];
       function p(d,r){var x=d*Math.PI/180;return (100+r*Math.cos(x)).toFixed(2)+' '+(100+r*Math.sin(x)).toFixed(2)}
       var arcs=seg.map(function(s){var a0=150+s[1]*240+1.2,a1=150+(s[1]+.25)*240-1.2;return '<path d="M'+p(a0,76)+' A76 76 0 0 1 '+p(a1,76)+'" fill="none" stroke="'+s[0]+'" stroke-width="20"/>'}).join('');
-      return '<div class="os-g"><svg viewBox="0 0 200 170" role="img" aria-label="'+label+' score '+score+' out of 900">'+arcs+'<g class="rot" style="--a:'+a.toFixed(1)+'deg"><path d="M-8 -4 L70 0 L-8 4 Z" transform="translate(100 100)" fill="currentColor"/></g><circle cx="100" cy="100" r="9" fill="currentColor"/></svg><div class="sc">'+score+'<small> /900</small></div><span class="vd '+cls+'">'+vd+'</span><p><b>'+label+'.</b> '+note+'</p></div>';
+      return '<div class="os-g"><svg viewBox="0 0 200 156" role="img" aria-label="'+label+' score '+score+' out of 900">'+arcs+'<g class="rot" style="--a:'+a.toFixed(1)+'deg"><path d="M-8 -4 L70 0 L-8 4 Z" transform="translate(100 100)" fill="currentColor"/></g><circle cx="100" cy="100" r="9" fill="currentColor"/></svg><div class="sc">'+score+'<small> /900</small></div><span class="vd '+cls+'">'+vd+'</span><p><b>'+label+'.</b> '+note+'</p></div>';
     },
     html:function(pr){
       var A=OS.A,h='';
