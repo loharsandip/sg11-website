@@ -28,8 +28,8 @@ PAGES = {
     },
     "passions": {
         "dir": "passion", "path": "/passion/",
-        "title": "Music, Sound & Passions | Sandip Gadilohar",
-        "desc": "Photography, guitar, sound engineering, sport and cooking: what fills Sandip Gadilohar's time beyond design and teaching.",
+        "title": "Passions: Music, Sport & Photography | Sandip Gadilohar",
+        "desc": "Photography, guitar, live sound, cricket, pickleball and the gym: what fills Sandip Gadilohar's time beyond design and teaching.",
     },
 }
 
