@@ -782,6 +782,21 @@ button.at-it{cursor:pointer}
 .tap-ripple{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--rc,rgba(255,255,255,.5)) 0%,transparent 68%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:tapr .8s var(--ease) forwards}
 .card .tap-ripple{--rc:color-mix(in srgb,var(--accent) 38%,transparent)}
 @keyframes tapr{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* touch hardening: no OS long-press menu, link drag or sticky hover on touch screens */
+a,img,svg{-webkit-user-drag:none}
+.door,.tile,.ptile,.card,.proj-head,.nav a,.menu a,.jr-h,.cg-t,.at-win,.os-pin{-webkit-touch-callout:none;touch-action:manipulation}
+.door,.tile,.ptile,.proj-head,.nav a,.menu a,.jr-h{-webkit-user-select:none;user-select:none}
+@media (hover:none){
+  .doors:hover .door,.doors .door:hover{flex:1}
+  .door:hover .ph,.door:hover .art,.tile:hover .ph,.story:hover .ph{transform:none}
+  .door:hover .go svg,.proj-head:hover .ar{transform:none}
+  .tile:hover span{transform:none}
+  .ptile:hover .pt-img,.ptile:hover .pt-d1,.ptile:hover .pt-d2{transform:none}
+  .card:hover,.sr-card:hover{transform:none}
+  .proj-head:hover{padding-left:0}
+  .door.pressed .art,.door.pressed .ph,.tile.pressed .ph{transform:scale(1.04)}
+}
 .domains{display:flex;flex-wrap:wrap;gap:10px}
 
 /* meditation */
@@ -1884,6 +1899,7 @@ AT.D.sku=[
   function render(p){
     var sec=isCase(p)?'case':p, nav=isCase(p)?'design':p;
     if(isCase(p)){var pr=proj(p.slice(5));meta[p]=caseMeta(pr);renderCase(p.slice(5))}
+    try{if(typeof menuOpen==='function')menuOpen(false);document.documentElement.style.overflow=''}catch(err){}
     pages.forEach(function(n){$('#p-'+n).hidden=(n!==sec)});
     doc.body.dataset.page=nav;
     $$('.nav a[data-go],.menu a[data-go]').forEach(function(a){a.classList.toggle('active',a.dataset.go===nav)});
@@ -1907,15 +1923,25 @@ AT.D.sku=[
     var p=target(); if(p===cur||busy)return;
     /* project pages open instantly: the curtain is only for Home and the three verticals */
     if(reduce||isCase(p)||(isCase(cur)&&p==='design')){render(p);window.scrollTo(0,0);return}
-    var c=$('#curtain'); busy=true;
+    var c=$('#curtain'); busy=true; clearTimeout(wd); wd=setTimeout(unstick,2600);
     c.style.setProperty('--c',isCase(p)?colors.design:colors[p]); c.dataset.label=isCase(p)?proj(p.slice(5)).title:p==='home'?'':p==='passions'?'Passion':p==='meditation'?'Mindfulness':p==='design'?'Design':p.charAt(0).toUpperCase()+p.slice(1);
     var hm=p==='home'?' home':'';
     c.className='in'+hm;
     setTimeout(function(){
-      render(p);window.scrollTo(0,0);c.className='out'+hm;
-      setTimeout(function(){c.className='';busy=false;if(target()!==cur)sync()},620);
+      try{render(p);window.scrollTo(0,0)}catch(err){}
+      c.className='out'+hm;
+      setTimeout(function(){clearTimeout(wd);c.className='';busy=false;if(target()!==cur)sync()},620);
     },620);
   }
+  /* if a transition ever stalls (page frozen by the OS, a throttled timer, a bfcache restore) release it */
+  var wd=0;
+  function unstick(){
+    if(!busy&&!$('#curtain').className)return;
+    busy=false;$('#curtain').className='';
+    try{var t=target();if(t!==cur)render(t)}catch(err){}
+  }
+  window.addEventListener('pageshow',unstick);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(unstick,700)});
   doc.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-go]');
     if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1963,14 +1989,18 @@ AT.D.sku=[
 
   /* touch feedback */
   if(!reduce){
-    var pr=null, TS='.door,.tile,.card,.proj-head';
+    var pr=null, TS='.door,.tile,.card,.proj-head', pt=0;
+    function clearPress(){clearTimeout(pt);pr=null;$$('.pressed').forEach(function(x){x.classList.remove('pressed')})}
     doc.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse')return;
+      clearPress();
+      if(!e.isPrimary)return;
       var el=e.target.closest&&e.target.closest(TS); if(!el)return;
       pr={el:el,x:e.clientX,y:e.clientY,ok:true}; el.classList.add('pressed');
+      pt=setTimeout(clearPress,1800); /* a held press never stays stuck */
     },{passive:true});
     function endPress(e,tap){
-      if(!pr)return; var el=pr.el, d=pr; pr=null;
+      if(!pr)return; var el=pr.el, d=pr; pr=null; clearTimeout(pt);
       if(tap&&d.ok&&el.matches('.door,.tile,.card')){
         var r=el.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
         var size=2*Math.sqrt(Math.max(x,r.width-x)*Math.max(x,r.width-x)+Math.max(y,r.height-y)*Math.max(y,r.height-y));
@@ -1979,10 +2009,21 @@ AT.D.sku=[
       }
       setTimeout(function(){el.classList.remove('pressed')},tap?160:0);
     }
-    doc.addEventListener('pointermove',function(e){if(pr&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>10)pr.ok=false},{passive:true});
+    doc.addEventListener('pointermove',function(e){if(pr&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>10){pr.ok=false;clearPress()}},{passive:true});
     doc.addEventListener('pointerup',function(e){endPress(e,true)},{passive:true});
     doc.addEventListener('pointercancel',function(e){endPress(e,false)},{passive:true});
+    doc.addEventListener('touchcancel',clearPress,{passive:true});
+    window.addEventListener('blur',clearPress);window.addEventListener('pagehide',clearPress);
+    doc.addEventListener('visibilitychange',function(){if(document.hidden)clearPress()});
   }
+  /* long-press on touch: no OS context menu, link preview or drag session (they swallow the touch stream) */
+  (function(){
+    var coarse=window.matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
+    if(!coarse)return;
+    var SEL='.door,.tile,.ptile,.card,.proj-head,.nav,.menu,.jr-h,.cg-t,a[data-go],.at-win,.os-pin,.stage,.sr-stage';
+    doc.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest(SEL)&&!(t.closest('input,textarea')))e.preventDefault()});
+    doc.addEventListener('dragstart',function(e){e.preventDefault()});
+  })();
 
   /* mobile menu */
   var mn=$('#menu'), mb=$('#menu-btn'), mc=$('#menu-close');
