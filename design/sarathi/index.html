@@ -848,6 +848,13 @@ a,img,svg{-webkit-user-drag:none}
 .tile span{position:relative;z-index:2;font-family:var(--disp);font-size:1.35rem;transition:transform .5s var(--ease)}
 .tile:hover span{transform:translateY(-6px)}
 .t-a{grid-column:span 2;grid-row:span 2}.t-b{grid-row:span 2}.t-c{grid-column:span 2}
+/* Passion bento: 4 x 4 cells on desktop, 2 columns on phones; every tile placed explicitly so nothing leaves a gap */
+.bento{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,190px);grid-auto-rows:190px}
+.b-photo{grid-area:1/1/3/3}.b-live{grid-area:1/3/3/4}.b-guitar{grid-area:1/4/2/5}.b-gym{grid-area:2/4/3/5}
+.b-cricket{grid-area:3/1/5/2}.b-event{grid-area:3/2/4/4}.b-ice{grid-area:3/4/5/5}.b-pickle{grid-area:4/2/5/4}
+.bento .tile.b-photo .ph img{object-position:50% 52%}.bento .tile.b-live .ph img{object-position:40% 50%}.bento .tile.b-guitar .ph img{object-position:50% 33%}.bento .tile.b-gym .ph img{object-position:50% 41%}
+.bento .tile.b-cricket .ph img{object-position:50% 46%}.bento .tile.b-event .ph img{object-position:50% 7%}.bento .tile.b-ice .ph img{object-position:60% 50%}.bento .tile.b-pickle .ph img{object-position:50% 27%}
+
 
 /* footer */
 footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);padding:clamp(56px,8vw,110px) 0 40px;position:relative;z-index:2}
@@ -867,11 +874,16 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
   .card{grid-template-columns:1fr}
   .mosaic{grid-template-columns:repeat(2,1fr)}
   .t-a{grid-column:span 2}.t-c{grid-column:span 2}
+  .bento{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:190px}
+  .b-photo{grid-area:1/1/3/3}.b-guitar{grid-area:3/1/4/2}.b-gym{grid-area:4/1/5/2}.b-live{grid-area:3/2/5/3}
+  .b-cricket{grid-area:5/1/7/2}.b-pickle{grid-area:5/2/6/3}.b-event{grid-area:6/2/7/3}.b-ice{grid-area:7/1/8/3}
+  .bento .tile.b-live .ph img{object-position:38% 50%}.bento .tile.b-cricket .ph img{object-position:40% 46%}.bento .tile.b-event .ph img{object-position:38% 28%}.bento .tile.b-ice .ph img{object-position:60% 72%}.bento .tile.b-pickle .ph img{object-position:50% 34%}
   .tl li{grid-template-columns:1fr;gap:2px}.tl .imp{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}.tl .imp span{max-width:none}
   .proj-head{grid-template-columns:36px 1fr 28px}
   .proj-head .d{display:none}
   .story{min-height:300px}
 }
+@media (min-width:601px) and (max-width:900px){.bento .tile.b-ice .ph img{object-position:60% 61%}}
 @media (max-width:560px){
   .doors{flex-direction:column;height:auto}
   .door,.doors:hover .door,.doors .door:hover{flex:none;min-height:400px}
@@ -1078,15 +1090,15 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
 
     <div class="sec">
       <div class="sec-head rv"><h3 class="lg">In my <em>free time</em></h3></div>
-      <div class="mosaic">
-        <div class="tile t-a rv"><div class="ph h-t"><img src="/assets/passion/photography.webp" onerror="this.onerror=null;this.src='assets/passion/photography.webp'" style="object-position:50% 52%" alt="String lights fanning out from a tree above a lotus pond at night" loading="lazy" decoding="async" width="1000" height="1333"></div><span>Photography</span></div>
-        <div class="tile rv"><div class="ph h-s"><img src="/assets/passion/guitar.webp" onerror="this.onerror=null;this.src='assets/passion/guitar.webp'" style="object-position:50% 33%" alt="Sandip playing guitar and smiling" loading="lazy" decoding="async" width="720" height="960"></div><span>Guitarist</span></div>
-        <div class="tile t-b rv"><div class="ph h-i"><img src="/assets/passion/sound.webp" onerror="this.onerror=null;this.src='assets/passion/sound.webp'" style="object-position:40% 50%" alt="Sandip running live sound at the mixing console during an outdoor event by a lake" loading="lazy" decoding="async" width="720" height="960"></div><span>Live Sound Engineering</span></div>
-        <div class="tile rv"><div class="ph h-p"><img src="/assets/passion/gym.webp" onerror="this.onerror=null;this.src='assets/passion/gym.webp'" style="object-position:50% 41%" alt="Sandip at the gym" loading="lazy" decoding="async" width="720" height="960"></div><span>Gym</span></div>
-        <div class="tile rv"><div class="ph h-b"><img src="/assets/passion/cricket.webp" onerror="this.onerror=null;this.src='assets/passion/cricket.webp'" alt="Sandip holding the Blitzy Cricket Bash winner trophy" loading="lazy" decoding="async" width="720" height="960"></div><span>Cricket</span></div>
-        <div class="tile rv"><div class="ph h-t"><img src="/assets/passion/pickleball.webp" onerror="this.onerror=null;this.src='assets/passion/pickleball.webp'" style="object-position:50% 34%" alt="Sandip playing pickleball" loading="lazy" decoding="async" width="720" height="960"></div><span>Pickleball</span></div>
-        <div class="tile rv"><div class="ph h-p"><img src="/assets/passion/events.webp" onerror="this.onerror=null;this.src='assets/passion/events.webp'" style="object-position:50% 30%" alt="Sandip smiling and gesturing while running an event session" loading="lazy" decoding="async" width="1200" height="800"></div><span>Event Management</span></div>
-        <div class="tile rv"><div class="ph h-i"><img src="/assets/passion/icebath.webp" onerror="this.onerror=null;this.src='assets/passion/icebath.webp'" style="object-position:50% 66%" alt="Sandip taking an ice plunge outdoors" loading="lazy" decoding="async" width="720" height="960"></div><span>Ice Plunge</span></div>
+      <div class="mosaic bento">
+        <div class="tile b-photo rv"><div class="ph h-t"><img src="/assets/passion/photography.webp" onerror="this.onerror=null;this.src='assets/passion/photography.webp'" alt="String lights fanning out from a tree above a lotus pond at night" loading="lazy" decoding="async" width="1000" height="1333"></div><span>Photography</span></div>
+        <div class="tile b-guitar rv"><div class="ph h-s"><img src="/assets/passion/guitar.webp" onerror="this.onerror=null;this.src='assets/passion/guitar.webp'" alt="Sandip playing guitar and smiling" loading="lazy" decoding="async" width="720" height="960"></div><span>Guitarist</span></div>
+        <div class="tile b-live rv"><div class="ph h-i"><img src="/assets/passion/sound.webp" onerror="this.onerror=null;this.src='assets/passion/sound.webp'" alt="Sandip running live sound at the mixing console during an outdoor event by a lake" loading="lazy" decoding="async" width="720" height="960"></div><span>Live Sound Engineering</span></div>
+        <div class="tile b-gym rv"><div class="ph h-p"><img src="/assets/passion/gym.webp" onerror="this.onerror=null;this.src='assets/passion/gym.webp'" alt="Sandip at the gym" loading="lazy" decoding="async" width="720" height="960"></div><span>Gym</span></div>
+        <div class="tile b-cricket rv"><div class="ph h-b"><img src="/assets/passion/cricket.webp" onerror="this.onerror=null;this.src='assets/passion/cricket.webp'" alt="Sandip holding the Blitzy Cricket Bash winner trophy" loading="lazy" decoding="async" width="720" height="960"></div><span>Cricket</span></div>
+        <div class="tile b-pickle rv"><div class="ph h-t"><img src="/assets/passion/pickleball.webp" onerror="this.onerror=null;this.src='assets/passion/pickleball.webp'" alt="Sandip playing pickleball" loading="lazy" decoding="async" width="720" height="960"></div><span>Pickleball</span></div>
+        <div class="tile b-event rv"><div class="ph h-p"><img src="/assets/passion/events.webp" onerror="this.onerror=null;this.src='assets/passion/events.webp'" alt="Sandip smiling and gesturing while running an event session" loading="lazy" decoding="async" width="1200" height="800"></div><span>Event Management</span></div>
+        <div class="tile b-ice rv"><div class="ph h-i"><img src="/assets/passion/icebath.webp" onerror="this.onerror=null;this.src='assets/passion/icebath.webp'" alt="Sandip taking an ice plunge outdoors" loading="lazy" decoding="async" width="720" height="960"></div><span>Ice Plunge</span></div>
       </div>
     </div>
 
