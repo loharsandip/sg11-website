@@ -842,6 +842,7 @@ a,img,svg{-webkit-user-drag:none}
 .tile{color:#f2eee7;position:relative;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;padding:16px}
 .tile .ph{position:absolute;inset:0;transition:transform 1.1s var(--ease)}
 .tile .ph::after{display:none}
+.tile .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}
 .tile:hover .ph{transform:scale(1.08)}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,16,.8),transparent 55%)}
 .tile span{position:relative;z-index:2;font-family:var(--disp);font-size:1.35rem;transition:transform .5s var(--ease)}
@@ -1082,7 +1083,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
         <div class="tile rv"><div class="ph h-s"></div><span>Guitar</span></div>
         <div class="tile t-b rv"><div class="ph h-i"></div><span>Sound engineering</span></div>
         <div class="tile rv"><div class="ph h-p"></div><span>Gym</span></div>
-        <div class="tile rv"><div class="ph h-b"></div><span>Cricket</span></div>
+        <div class="tile rv"><div class="ph h-b"><img src="/assets/passion/cricket.webp" onerror="this.onerror=null;this.src='assets/passion/cricket.webp'" alt="Sandip holding the Blitzy Cricket Bash winner trophy" loading="lazy" decoding="async" width="720" height="960"></div><span>Cricket</span></div>
         <div class="tile rv"><div class="ph h-t"></div><span>Pickleball</span></div>
         <div class="tile rv"><div class="ph h-s"></div><span>Cooking</span></div>
         <div class="tile rv"><div class="ph h-p"></div><span>Event management</span></div>
