@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sg11.in/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
-  <url><loc>https://sg11.in/design/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://sg11.in/mindfulness/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://sg11.in/passion/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://sg11.in/design/sarathi/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://sg11.in/design/order-optimization/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://sg11.in/design/athena/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://sg11.in/design/onescore/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://sg11.in/design/defence-intel/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
+  <url><loc>https://sg11.in/design/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sg11.in/mindfulness/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sg11.in/passion/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sg11.in/design/sarathi/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/order-optimization/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/athena/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/onescore/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/defence-intel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/ecg-board-meeting/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/ecg-design-system/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://sg11.in/design/ecg-dashboard/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
 </urlset>
