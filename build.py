@@ -1,19 +1,41 @@
 #!/usr/bin/env python3
-"""Generate the per-page entry files from index.html.
+"""Generate the site from index.src.html.
 
-index.html is the single source of truth (home page + all sections + router).
-Each section also gets its own crawlable URL (/design/, /mindfulness/, /passion/)
-with its own <title>, description, canonical and social tags, and with its own
-section visible in the static HTML.
+index.src.html is the single source of truth (home page + all sections + router).
+build.py writes:
+  - assets/site.<hash>.css and assets/site.<hash>.js  (the shared styles and script,
+    pulled out of the source so every page loads them once and the browser caches them)
+  - index.html (home) and a page per section and per case study, each with its own
+    <title>, description, canonical and social tags (case studies get their own share image)
+  - sitemap.xml
 
-Usage (after any edit to index.html):   python3 build.py
-Also regenerates sitemap.xml.
+Usage (after any edit to index.src.html):   python3 build.py
+Share images: python3 tools/make_share_images.py
 """
-import re, pathlib, datetime, html, json
+import re, pathlib, datetime, html, json, hashlib
 
 ROOT = pathlib.Path(__file__).parent
-SRC = (ROOT / "index.html").read_text(encoding="utf8")
+RAW = (ROOT / "index.src.html").read_text(encoding="utf8")
 BASE = "https://sg11.in"
+
+# ---- pull the big inline <style> and the main <script> out into hashed, cacheable files
+_style = re.search(r"<style>(.*?)</style>", RAW, re.S)
+_script = re.search(r"<script>(\s*\(function\(\)\{\s*var doc=document.*?)</script>", RAW, re.S)
+assert _style and _script, "shared style/script not found"
+CSS, JS = _style.group(1), _script.group(1)
+CSSH = hashlib.sha1(CSS.encode()).hexdigest()[:8]
+JSH = hashlib.sha1(JS.encode()).hexdigest()[:8]
+for old in (ROOT / "assets").glob("site.*"):
+    old.unlink()
+(ROOT / "assets" / f"site.{CSSH}.css").write_text(CSS, encoding="utf8")
+(ROOT / "assets" / f"site.{JSH}.js").write_text(JS, encoding="utf8")
+
+def externalise(t, prefix):
+    t = t.replace(_style.group(0), '<link rel="stylesheet" href="%sassets/site.%s.css">' % (prefix, CSSH), 1)
+    t = t.replace(_script.group(0), '<script src="%sassets/site.%s.js"></script>' % (prefix, JSH), 1)
+    return t
+
+SRC = RAW  # per-page edits below start from the source (with inline code)
 
 PAGES = {
     "design": {
@@ -57,7 +79,7 @@ for key, p in PAGES.items():
     t = sub1(r'<section class="page" id="p-%s" hidden>' % key, '<section class="page" id="p-%s">' % key, t)
     out = ROOT / p["dir"] / "index.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(t, encoding="utf8")
+    out.write_text(externalise(t, "../"), encoding="utf8")
     print("wrote", out.relative_to(ROOT))
 
 # ---- one page per project: /design/<slug>/ (projects live in the #projects-data JSON in index.html)
@@ -79,10 +101,18 @@ for pr in PROJECTS:
     t = sub1(r'<section class="page" id="p-case" hidden>', '<section class="page" id="p-case">', t)
     # plain-HTML fallback (the script replaces it with the full case study)
     t = sub1(r'<div class="wrap case" id="case-root"></div>', '<div class="wrap case" id="case-root"><h1 class="xl">%s</h1><p class="lede">%s</p></div>' % (html.escape(pr["title"]), html.escape(pr["summary"])), t)
+    img = "%s/assets/share/%s.jpg" % (BASE, pr["slug"])
+    if (ROOT / "assets" / "share" / ("%s.jpg" % pr["slug"])).exists():
+        t = sub1(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s">' % img, t)
+        t = sub1(r'<meta name="twitter:image" content="[^"]*">', '<meta name="twitter:image" content="%s">' % img, t)
+        t = sub1(r'<meta property="og:image:alt" content="[^"]*">', '<meta property="og:image:alt" content="%s">' % attr("Case study: %s. Screens from the project, by Sandip Gadilohar." % pr["title"]), t)
     out = ROOT / "design" / pr["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(t, encoding="utf8")
+    out.write_text(externalise(t, "../../"), encoding="utf8")
     print("wrote", out.relative_to(ROOT))
+
+(ROOT / "index.html").write_text(externalise(SRC, ""), encoding="utf8")
+print("wrote index.html")
 
 today = datetime.date.today().isoformat()
 urls = [("/", "1.0")] + [(p["path"], "0.8") for p in PAGES.values()] + [("/design/%s/" % pr["slug"], "0.6") for pr in PROJECTS]
