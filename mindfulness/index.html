@@ -297,8 +297,8 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .eh-l h4 em{color:var(--accent2,#b794ff)}
 .eh-l p{margin:14px 0 0;max-width:52ch;color:var(--mute);font-size:.95rem;line-height:1.6}
 .eh-s{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.eh-s div{padding:16px 0 0}.eh-s div+div{padding-left:16px;border-left:1px solid var(--line)}
-.eh-s b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1}
+.eh-s div{padding:16px 14px 0 0;min-width:0}.eh-s div+div{padding-left:18px;border-left:1px solid var(--line)}
+.eh-s b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;white-space:nowrap}
 .eh-s span{display:block;margin-top:6px;font-size:.74rem;color:var(--mute);line-height:1.35}
 .eh-grid{margin-top:0}
 .pt-bd{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(20,20,30,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.74rem;letter-spacing:.04em}
@@ -1493,7 +1493,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     el.innerHTML=projects.filter(function(pr){return pr.custom!=='ecg'}).map(function(pr){return tileHTML(pr)}).join('');
     var hub=$('#ecg-hub'); if(!hub)return;
     var order=[['ecg-board-meeting','The flow','Product flow · four roles'],['ecg-dashboard','The home screen','Dashboard · notifications'],['ecg-design-system','The system','Design system · components'],['ecg-design-review','The process','Design review · 30 weeks']];
-    hub.innerHTML='<div class="ecg-hub rv"><div class="eh-top"><div class="eh-l"><span class="eh-ey"><i></i>EY · Digi Secretarial Compliance Tool</span><h4>One regulated platform, <em>four angles</em></h4><p>An enterprise compliance tool for company secretaries, designed at Partex.AI for EY. Read the flow first, then the home screen, the system under them, and the process that carried it all.</p></div><div class="eh-s"><div><b>4</b><span>roles in one legal process</span></div><div><b>4,700+</b><span>desktop artboards</span></div><div><b>30</b><span>weeks of dated review</span></div></div></div><div class="ptiles eh-grid">'+order.map(function(o,i){var pr=proj(o[0]);return pr?tileHTML(pr,[('0'+(i+1)),o[1],o[2]]):''}).join('')+'</div></div>';
+    hub.innerHTML='<div class="ecg-hub rv"><div class="eh-top"><div class="eh-l"><span class="eh-ey"><i></i>EY · Digi Secretarial Compliance Tool</span><h4>One regulated platform, <em>four angles</em></h4><p>A compliance tool for company secretaries, designed at Partex.AI for EY. Read in order: flow, home screen, system, process.</p></div><div class="eh-s"><div><b>4</b><span>roles</span></div><div><b>4,700+</b><span>artboards</span></div><div><b>30</b><span>weeks of review</span></div></div></div><div class="ptiles eh-grid">'+order.map(function(o,i){var pr=proj(o[0]);return pr?tileHTML(pr,[('0'+(i+1)),o[1],o[2]]):''}).join('')+'</div></div>';
   }
   function renderCase(slug){
     var pr=proj(slug),i=projects.indexOf(pr),nx=projects[(i+1)%projects.length],td=pr.todo?' todo':'';
