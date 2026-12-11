@@ -611,7 +611,7 @@ var ECG={
       if(t==='sec')return CA.sec(b[1],b[2],b[3],b[4]);
       if(t==='cards')return CA.cards(b[1]);
       if(t==='p')return '<p class="sr-p rv">'+b[1]+'</p>';
-      if(t==='steps')return '<div class="sr-steps" style="--n:'+Math.min(b[1].length,5)+'">'+b[1].map(function(s,i){return '<div class="sr-step rv" style="transition-delay:'+(i*.12)+'s"><small>'+s[0]+'</small><h4>'+s[1]+'</h4><p>'+s[2]+'</p></div>'}).join('')+'</div>';
+      if(t==='steps')return '<div class="sr-steps'+(b[1].length>5?' v':'')+'" style="--n:'+Math.min(b[1].length,5)+'">'+b[1].map(function(s,i){return '<div class="sr-step rv" style="transition-delay:'+(i*.12)+'s"><small>'+s[0]+'</small><h4>'+s[1]+'</h4><p>'+s[2]+'</p></div>'}).join('')+'</div>';
       if(t==='layers')return '<div class="ecg-layers rv">'+b[1].map(function(l,i){return '<div class="ecg-layer"><small>0'+(i+1)+'</small><b>'+l[0]+'</b><span>'+l[1]+' <code>'+l[2]+'</code></span></div>'}).join('')+'</div>';
       if(t==='table')return '<div class="ecg-tbl rv"><table><thead><tr>'+b[1].map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+b[2].map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
       if(t==='figs')return '<div class="at-duo">'+b[1].map(function(f){return ECG.fig(f)}).join('')+'</div>';

@@ -432,6 +432,13 @@ a.proj-head{display:grid}
 .sr-step small{font-size:.72rem;letter-spacing:.18em;color:var(--accent)}
 .sr-step h4{font-family:var(--disp);font-weight:400;font-size:1.6rem;margin-top:6px}
 .sr-step p{color:var(--mute);font-size:.9rem;margin-top:6px}
+.sr-steps.v{grid-template-columns:1fr;margin-top:32px}
+.sr-steps.v .sr-step{display:grid;grid-template-columns:56px minmax(180px,.9fr) 2fr;gap:6px 24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.sr-steps.v .sr-step:last-child{border-bottom:1px solid var(--line)}
+.sr-steps.v .sr-step::before,.sr-steps.v .sr-step::after{display:none}
+.sr-steps.v .sr-step h4{margin:0;font-size:1.5rem}
+.sr-steps.v .sr-step p{margin:0;font-size:.98rem}
+@media (max-width:700px){.sr-steps.v .sr-step{grid-template-columns:40px 1fr;padding:16px 0}.sr-steps.v .sr-step p{grid-column:2}}
 .sr-mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:44px}
 .sr-fig{position:relative;margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#111}
 .sr-fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
