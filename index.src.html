@@ -1511,7 +1511,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
     var d=$('meta[name="description"]'); if(d)d.setAttribute('content',meta[p].d);
     var c=$('link[rel="canonical"]'); if(c)c.setAttribute('href','https://sg11.in'+pathOf(p));
   }
-  function caseMeta(pr){return {t:pr.title+' case study | Sandip Gadilohar',d:pr.summary}}
+  function caseMeta(pr){return {t:pr.title+' | Sandip Gadilohar',d:pr.summary}}
   function tileHTML(pr,badge){
     var th=(pr.thumb||[]).map(function(f,k){return '<span class="pt-dev pt-d'+(k+1)+'"><img src="'+(pathMode?'/':'')+'assets/'+esc(pr.dir||'sarathi')+'/'+esc(f)+'" alt="" loading="lazy" decoding="async"></span>'}).join('');
     return '<a class="ptile rv" href="'+href('case:'+pr.slug)+'" data-go="case:'+esc(pr.slug)+'"><span class="pt-img'+(pr.wide?' pt-wide':'')+'" style="--h:'+esc(pr.hue)+'">'+th+(pr.tile?'<span class="pt-stat"><b>'+esc(pr.tile[0])+'</b><i>'+esc(pr.tile[1])+'</i></span>':'')+(badge?'<span class="pt-bd"><b>'+badge[0]+'</b>'+badge[1]+'</span>':'')+'<span class="pt-ar">'+ARW+'</span></span><span class="pt-t">'+esc(pr.title)+'</span><span class="pt-k">'+esc(badge?badge[2]:pr.kind)+'</span></a>';

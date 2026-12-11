@@ -86,7 +86,7 @@ for key, p in PAGES.items():
 PROJECTS = json.loads(re.search(r'<script type="application/json" id="projects-data">(.*?)</script>', SRC, re.S).group(1))
 for pr in PROJECTS:
     path = "/design/%s/" % pr["slug"]
-    title = "%s case study | Sandip Gadilohar" % pr["title"]
+    title = "%s | Sandip Gadilohar" % pr["title"]
     t = SRC
     t = sub1(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title, quote=False), t)
     t = sub1(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % attr(pr["summary"]), t)
