@@ -214,11 +214,12 @@ section.page{padding:96px 0 0;position:relative;z-index:2}
 .halo{position:absolute;inset:0;border:1px solid var(--line);border-radius:999px 999px 30px 30px;pointer-events:none;animation:float 9s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .marquee{margin-top:clamp(40px,6vw,80px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
-.marquee div{display:inline-block;animation:slide 52s linear infinite;font-family:var(--disp);font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--mute)}
+.marquee div{display:inline-block;animation:slide 60s linear infinite;font-family:var(--disp);font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--mute)}
 .marquee span{margin:0 .9em}.marquee span:nth-child(even){color:var(--ink);font-style:normal;font-size:.5em;vertical-align:.45em}
 :root:not([data-theme="light"]) .marquee div,:root:not([data-theme="light"]) .marquee span:nth-child(even){color:#fff}
 :root[data-theme="light"] .marquee div,:root[data-theme="light"] .marquee span:nth-child(even){color:#000}
 @keyframes slide{to{transform:translateX(-50%)}}
+.marquee:hover div{animation-play-state:paused}
 .doors{display:flex;gap:12px;height:clamp(430px,64vh,580px)}
 .door{color:#f2eee7;position:relative;flex:1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.4vw,34px);transition:flex .8s var(--ease);isolation:isolate}
 .doors:hover .door{flex:.78}
@@ -1108,7 +1109,7 @@ footer{margin-top:clamp(80px,12vw,170px);border-top:1px solid var(--line);paddin
       </div>
     </div>
 
-    <div class="marquee rv" aria-hidden="true"><div><span>Alternative Healing</span><span>•</span><span>Live Sound</span><span>•</span><span>Fitness</span><span>•</span><span>Meditation</span><span>•</span><span>Product Design</span><span>•</span><span>User Experience Design</span><span>•</span><span>Leadership</span><span>•</span><span>Mentoring</span><span>•</span><span>Satsang</span><span>•</span><span>Seva</span><span>•</span><span>Alternative Healing</span><span>•</span><span>Live Sound</span><span>•</span><span>Fitness</span><span>•</span><span>Meditation</span><span>•</span><span>Product Design</span><span>•</span><span>User Experience Design</span><span>•</span><span>Leadership</span><span>•</span><span>Mentoring</span><span>•</span><span>Satsang</span><span>•</span><span>Seva</span><span>•</span></div></div>
+    <div class="marquee rv" aria-hidden="true"><div><span>Product Design</span><span>•</span><span>Research-first UX</span><span>•</span><span>AI-integrated Products</span><span>•</span><span>Design Leadership</span><span>•</span><span>Mentoring</span><span>•</span><span>Meditation</span><span>•</span><span>Alternative Healing</span><span>•</span><span>Live Sound</span><span>•</span><span>Fitness</span><span>•</span><span>Satsang</span><span>•</span><span>Seva</span><span>•</span><span>Product Design</span><span>•</span><span>Research-first UX</span><span>•</span><span>AI-integrated Products</span><span>•</span><span>Design Leadership</span><span>•</span><span>Mentoring</span><span>•</span><span>Meditation</span><span>•</span><span>Alternative Healing</span><span>•</span><span>Live Sound</span><span>•</span><span>Fitness</span><span>•</span><span>Satsang</span><span>•</span><span>Seva</span><span>•</span></div></div>
 
     <div class="sec">
       <div class="sec-head rv" style="flex-direction:column;align-items:center;text-align:center;gap:14px"><h2 class="lg" style="font-size:clamp(2.6rem,6.4vw,5.2rem)">Three ways <em>in</em></h2><p class="lede" style="max-width:none">Design is the craft, mindfulness is how I listen, passion is how I recharge. Start wherever you're curious.</p></div>
