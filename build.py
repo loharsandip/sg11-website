@@ -74,6 +74,10 @@ for key, p in PAGES.items():
     t = sub1(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % attr(p["title"]), t)
     t = sub1(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % attr(p["desc"]), t)
     # show this page's section in the static HTML, hide home
+    img = "%s/assets/share/%s.jpg" % (BASE, p["dir"])
+    t = sub1(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s">' % img, t)
+    t = sub1(r'<meta name="twitter:image" content="[^"]*">', '<meta name="twitter:image" content="%s">' % img, t)
+    t = sub1(r'<meta property="og:image:alt" content="[^"]*">', '<meta property="og:image:alt" content="%s">' % attr(p["title"].split(" | ")[0] + ". Sandip Gadilohar."), t)
     t = sub1(r'<body data-page="home">', '<body data-page="%s">' % key, t)
     t = sub1(r'<section class="page" id="p-home">', '<section class="page" id="p-home" hidden>', t)
     t = sub1(r'<section class="page" id="p-%s" hidden>' % key, '<section class="page" id="p-%s">' % key, t)
